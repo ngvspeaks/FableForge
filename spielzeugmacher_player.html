@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Toymaker — FableForge Cinema Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(22, 30, 49, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.35);
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .header { text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 34px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 40%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .subtitle { color: var(--text-muted); font-size: 15px; }
+
+    .switchers {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .switch-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .switch-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 950px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .video-box-16x9 {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-box-9x16 {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .copy-block {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+      position: relative;
+    }
+    .copy-block pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e5e7eb;
+      font-family: inherit;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    .gallery-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .gallery-item-title {
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="badge">🎬 FABLEFORGE MULTI-LANGUAGE CINEMA</div>
+      <h1 id="mainTitle">The Toymaker</h1>
+      <p class="subtitle" id="mainSubtitle">Disney Pixar 3D Animation • English & German Editions</p>
+
+      <div class="switchers">
+        <div style="display: flex; gap: 8px;">
+          <button id="langEN" class="switch-btn active" onclick="setLanguage('en')">🇺🇸 English</button>
+          <button id="langDE" class="switch-btn" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="fmt16" class="switch-btn active" onclick="setFormat('16x9')">🖥️ 16:9 Widescreen</button>
+          <button id="fmt9" class="switch-btn" onclick="setFormat('9x16')">📱 9:16 Short</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Video Player -->
+      <div class="video-card">
+        <div id="box16" class="video-box-16x9">
+          <video id="vid16" controls playsinline></video>
+        </div>
+        <div id="box9" class="video-box-9x16">
+          <video id="vid9" controls playsinline></video>
+        </div>
+
+        <div style="margin-top: 14px; text-align: center; font-size: 13px; color: var(--text-muted);" id="videoSpecs">
+          Loading specs...
+        </div>
+      </div>
+
+      <!-- YouTube Metadata -->
+      <div class="info-card">
+        <div class="section-title">📋 YouTube Studio Copy-Paste Pack</div>
+
+        <div>
+          <strong style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">1. Title</strong>
+          <div class="copy-block" style="margin-top: 4px;">
+            <button class="copy-btn" onclick="copyText('titleText')">Copy</button>
+            <pre id="titleText"></pre>
+          </div>
+        </div>
+
+        <div>
+          <strong style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">2. Description</strong>
+          <div class="copy-block" style="margin-top: 4px;">
+            <button class="copy-btn" onclick="copyText('descText')">Copy</button>
+            <pre id="descText"></pre>
+          </div>
+        </div>
+
+        <div>
+          <strong style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">3. Tags</strong>
+          <div class="copy-block" style="margin-top: 4px;">
+            <button class="copy-btn" onclick="copyText('tagsText')">Copy</button>
+            <pre id="tagsText"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery -->
+    <div class="section-title">🎨 3D Disney/Pixar Keyframes (1376×768)</div>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="storage/spielzeugmacher/images/scene_1.jpg" alt="Scene 1">
+        <div class="gallery-item-title">Scene 1: Workshop & TV Crew Hook</div>
+      </div>
+      <div class="gallery-item">
+        <img src="storage/spielzeugmacher/images/scene_2.jpg" alt="Scene 2">
+        <div class="gallery-item-title">Scene 2: Children at Christmas Market</div>
+      </div>
+      <div class="gallery-item">
+        <img src="storage/spielzeugmacher/images/scene_3.jpg" alt="Scene 3">
+        <div class="gallery-item-title">Scene 3: The Interview Turning Point</div>
+      </div>
+      <div class="gallery-item">
+        <img src="storage/spielzeugmacher/images/scene_4.jpg" alt="Scene 4">
+        <div class="gallery-item-title">Scene 4: The Divine Dream Encounter</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      en: {
+        title: "The Toymaker",
+        subtitle: "Disney Pixar 3D Animation • English Global Edition",
+        video16: "storage/spielzeugmacher/output/the_toymaker_en_16x9.mp4",
+        video9: "storage/spielzeugmacher/shorts/the_toymaker_short_en_9x16.mp4",
+        title_post_shorts: "He Never Believed in God – Until HE Appeared in a Dream! 🥺✨ #Shorts #Faith #Jesus #Miracle",
+        title_post_16: "He Never Believed in God – Until HE Appeared in a Dream! 🥺✨ (The Toymaker) #Jesus #Faith",
+        desc: `He spent years carving figures of Jesus for children—even though he never believed in God. Until a reporter asked him a question that changed everything... 🥺✨
+
+'Do not be afraid. You make children happy, and you give everything for it. Right there, in that love for them... there I am.' ❤️
+
+🎬 Produced by FableForge Studio
+🎙️ English Voice: Christopher Neural
+🎵 Emotional Cinematic Piano & Strings Score + Foley SFX
+
+Subscribe for more uplifting Christian animated stories! 🙏
+
+#Shorts #Jesus #Faith #Miracles #ChristianAnimation #Hope #Love #BibleStories #Christmas`,
+        tags: "the toymaker, christian stories, faith in god, jesus christ, dream miracle, uplifting stories, touching animated story, 3d bible animation, christian shorts, heartwarming story"
+      },
+      de: {
+        title: "Der Spielzeugmacher",
+        subtitle: "Disney Pixar 3D Animation • Deutsche Edition",
+        video16: "storage/spielzeugmacher/output/der_spielzeugmacher_de_16x9.mp4",
+        video9: "storage/spielzeugmacher/shorts/der_spielzeugmacher_short_de_9x16.mp4",
+        title_post_shorts: "Er glaubte nie an Gott – bis ER ihm im Traum erschien! 🥺✨ #Shorts #Glaube #Wunder #Jesus",
+        title_post_16: "Er glaubte nie an Gott – bis ER ihm im Traum erschien! 🥺✨ (Der Spielzeugmacher) #Jesus",
+        desc: `Er schnitzte jahrelang Figuren von Jesus für Kinder – obwohl er selbst nie an Gott glaubte. Bis ein Reporter ihm eine Frage stellte, die alles veränderte... 🥺✨
+
+„Fürchte dich nicht. Du machst Kinder glücklich, und du gibst alles dafür. Genau in dieser Liebe zu ihnen... da bin Ich.“ ❤️
+
+🎬 Produziert von FableForge Studio
+🎙️ Sprecher: Conrad Neural (Deutsch)
+🎵 Emotionale Akustik- & Orchesterkomposition
+
+Lass ein Like da und abonniere für mehr berührende Geschichten! 🙏
+
+#Shorts #Glaube #Jesus #Hoffnung #BibelGeschichten #Wunder #Weihnachten #Liebe #ChristlicheAnimation`,
+        tags: "der spielzeugmacher, christliche geschichten, glaube an gott, jesus christus, wunder im traum, christliche kurzgeschichten, berührende geschichte, christliche animation deutsch, shorts deutsch"
+      }
+    };
+
+    let curLang = 'en';
+    let curFmt = '16x9';
+
+    function setLanguage(lang) {
+      curLang = lang;
+      document.getElementById('langEN').classList.toggle('active', lang === 'en');
+      document.getElementById('langDE').classList.toggle('active', lang === 'de');
+      updateUI();
+    }
+
+    function setFormat(fmt) {
+      curFmt = fmt;
+      document.getElementById('fmt16').classList.toggle('active', fmt === '16x9');
+      document.getElementById('fmt9').classList.toggle('active', fmt === '9x16');
+      updateUI();
+    }
+
+    function updateUI() {
+      const d = DATA[curLang];
+      document.getElementById('mainTitle').innerText = d.title;
+      document.getElementById('mainSubtitle').innerText = d.subtitle;
+
+      const box16 = document.getElementById('box16');
+      const box9 = document.getElementById('box9');
+      const vid16 = document.getElementById('vid16');
+      const vid9 = document.getElementById('vid9');
+
+      if (curFmt === '16x9') {
+        box16.style.display = 'block';
+        box9.style.display = 'none';
+        vid9.pause();
+        vid16.src = d.video16;
+        vid16.play();
+        document.getElementById('titleText').innerText = d.title_post_16;
+        document.getElementById('videoSpecs').innerHTML = `Format: <strong>16:9 Cinema Landscape (1920×1080)</strong> • Language: <strong>${curLang.toUpperCase()}</strong>`;
+      } else {
+        box16.style.display = 'none';
+        box9.style.display = 'block';
+        vid16.pause();
+        vid9.src = d.video9;
+        vid9.play();
+        document.getElementById('titleText').innerText = d.title_post_shorts;
+        document.getElementById('videoSpecs').innerHTML = `Format: <strong>9:16 Vertical Short (1080×1920)</strong> • Language: <strong>${curLang.toUpperCase()}</strong>`;
+      }
+
+      document.getElementById('descText').innerText = d.desc;
+      document.getElementById('tagsText').innerText = d.tags;
+    }
+
+    function copyText(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Copied to clipboard!");
+      });
+    }
+
+    // Initialize
+    updateUI();
+  </script>
+</body>
+</html>

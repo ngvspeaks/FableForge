@@ -22,9 +22,15 @@ __pycache__/
 *.wav
 *.mp3
 *.aac
+*.m4a
+*.webm
+*.oga
 !*.gitkeep
 storage/**/*.mp4
 storage/**/*.webp
 storage/**/*.wav
 storage/**/*.mp3
 storage/**/*.aac
+storage/**/*.m4a
+storage/**/*.webm
+storage/**/*.oga

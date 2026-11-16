@@ -1,0 +1,2 @@
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\spielzeugmacher\video_clips\scene_3_final.mp4'
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\spielzeugmacher\video_clips\scene_4_final.mp4'

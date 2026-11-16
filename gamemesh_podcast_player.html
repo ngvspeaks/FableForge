@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Latency Episode 42: GameMesh AI Deep Dive</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #151c2c;
+            --border: #232d42;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --gold: #f59e0b;
+            --green: #10b981;
+            --purple: #a855f7;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+            max-width: 900px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 10px #ef4444;
+        }
+        h1 {
+            color: #fff;
+            font-size: 30px;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+        h1 span {
+            color: var(--gold);
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #0b0f19;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .content-container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .player-wrapper {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        video {
+            width: 100%;
+            max-width: 1020px;
+            border-radius: 12px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        video.vertical {
+            max-width: 440px;
+            max-height: 780px;
+        }
+        .hosts-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 18px;
+            width: 100%;
+            max-width: 1020px;
+        }
+        .host-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .host-pill.alex { border-left: 4px solid var(--green); }
+        .host-pill.elena { border-left: 4px solid var(--purple); }
+        .host-name { font-weight: 700; font-size: 15px; }
+        .host-role { font-size: 13px; color: var(--muted); }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+        .card h2 {
+            color: var(--gold);
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .file-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a2235;
+            color: var(--text);
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #2d3b59;
+            transition: all 0.2s;
+        }
+        .file-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .copy-box {
+            position: relative;
+            background: #090d16;
+            border: 1px solid #1e283d;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1e283d;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover {
+            background: var(--accent);
+            color: #0b0f19;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">
+            <span class="dot"></span>
+            <span>ZERO LATENCY • TECH DEEP DIVE</span>
+        </div>
+        <h1>Inside <span>GameMesh AI</span>: The Real-Time Telemetry Arena</h1>
+        <p class="subtitle">A 2-host deep dive into merging competitive gaming telemetry with live social feeds using Java 23, RabbitMQ, and Spring AI.</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('landscape')">📺 16:9 Full Studio Episode (YouTube)</button>
+        <button class="tab-btn" onclick="switchTab('vertical')">📱 9:16 Architecture Short (Shorts / Reels / TikTok)</button>
+    </div>
+
+    <div class="content-container">
+        <!-- Landscape Player -->
+        <div id="landscape-view" class="player-wrapper">
+            <video controls autoplay loop id="video-16x9">
+                <source src="storage/gamemesh_podcast/output/gamemesh_podcast_16x9.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hosts-bar">
+                <div class="host-pill alex">
+                    <span style="font-size: 24px;">🎙️</span>
+                    <div>
+                        <div class="host-name" style="color: var(--green);">Alex Vance</div>
+                        <div class="host-role">Product Strategist & Inquisitive Host</div>
+                    </div>
+                </div>
+                <div class="host-pill elena">
+                    <span style="font-size: 24px;">🎧</span>
+                    <div>
+                        <div class="host-name" style="color: var(--purple);">Elena Rostova</div>
+                        <div class="host-role">Distributed Systems Architect & Gamer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vertical Player -->
+        <div id="vertical-view" class="player-wrapper" style="display: none;">
+            <video controls loop class="vertical" id="video-9x16">
+                <source src="storage/gamemesh_podcast/output/gamemesh_podcast_short_9x16.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <!-- File Links -->
+        <div class="card">
+            <h2>📁 Generated Podcast Master Assets</h2>
+            <div class="file-links">
+                <a class="file-link" href="storage/gamemesh_podcast/output/gamemesh_podcast_16x9.mp4" target="_blank">🎬 16:9 Full HD Video Podcast (1080p)</a>
+                <a class="file-link" href="storage/gamemesh_podcast/output/gamemesh_podcast_short_9x16.mp4" target="_blank">📱 9:16 Vertical Viral Short (1080x1920)</a>
+                <a class="file-link" href="storage/gamemesh_podcast/output/gamemesh_podcast_thumbnail.jpg" target="_blank">🖼️ Custom 1080p YouTube Thumbnail</a>
+                <a class="file-link" href="storage/gamemesh_podcast/audio/gamemesh_podcast_master.mp3" target="_blank">🎵 Master Stereo Podcast MP3 (192kbps)</a>
+                <a class="file-link" href="storage/gamemesh_podcast/audio/podcast_timeline.json" target="_blank">⏱️ Dialogue Timeline JSON</a>
+            </div>
+        </div>
+
+        <!-- YouTube Metadata -->
+        <div class="card">
+            <h2>🚀 YouTube Studio Copy & Paste Package</h2>
+            <div>
+                <b>Episode Title:</b>
+                <div class="copy-box" id="yt-title">Why Game Telemetry Belongs on Social Media — Inside GameMesh AI (Java 23, RabbitMQ & Spring AI)<button class="copy-btn" onclick="copyText('yt-title')">Copy</button></div>
+            </div>
+
+            <div style="margin-top: 18px;">
+                <b>Description (Includes Chapters & Tech Stack):</b>
+                <div class="copy-box" id="yt-desc">What if your game crashes, server lag spikes, and clutch 1v3 plays weren't locked away inside private Datadog dashboards—but lived directly inside your community feed?
+
+In this episode of Zero Latency, Alex and Elena go under the hood of GameMesh AI: the world’s first AI-curated, event-driven gaming social network. We dissect how the platform processes thousands of live telemetry events per second without dropping frames, using an elite modern stack built on Java 23, Spring Boot 3.4, RabbitMQ topic exchanges, and autonomous Spring AI ChatClient agents.
+
+⏱️ EPISODE CHAPTERS:
+0:00 - The Universal Rage Quit: "Skill Issue" vs. Server Packet Loss
+0:41 - The Disconnected Silos: Machine Metrics vs. Reddit Debates
+1:03 - Introducing GameMesh AI: Real-Time Event-Driven Arena
+1:25 - Autonomous 1v3 Clutch Detection & Automated Highlights
+1:58 - Instant Server Lag Alerts: Eliminating Toxic Finger-Pointing
+2:34 - Under the Hood: Java 23, Spring Boot 3.4 & RabbitMQ Topics
+3:12 - Agentic Architecture: Spring AI ChatClient Telemetry Curation
+3:50 - Zero-Downtime Resilience: Dead-Letter Queues (DLQ) & Fallbacks
+4:10 - Built-in 1-Click DOM MediaRecorder Walkthrough Engine
+4:42 - The Future of Democratized Game Telemetry & Closing Banter
+
+🛠️ TECH STACK HIGHLIGHTS:
+• Language: Java 23 (Virtual Threads & Structured Concurrency)
+• Framework: Spring Boot 3.4
+• Message Broker: RabbitMQ Topic Exchanges (Asynchronous Decoupling)
+• AI Agent: Spring AI ChatClient with Structured Schema Ingestion
+• Resilience: Exponential Backoff Retries + Dead-Letter Queues (DLQ)
+• Frontend Demo: Native Browser DOM MediaRecorder & Virtual Pointer Tour
+
+#GameMeshAI #Java #SpringBoot #RabbitMQ #SpringAI #Esports #SystemDesign #SoftwareEngineering #GamingTech #Podcast<button class="copy-btn" onclick="copyText('yt-desc')">Copy</button></div>
+            </div>
+
+            <div style="margin-top: 18px;">
+                <b>Tags:</b>
+                <div class="copy-box" id="yt-tags">gamemesh ai, zero latency podcast, java 23, spring boot 3.4, rabbitmq topic exchange, spring ai chatclient, dead letter queue resilience, event driven architecture, gaming telemetry, esports highlight automation, esports social network, backend system design, software engineering podcast, real time telemetry, tech talk podcast<button class="copy-btn" onclick="copyText('yt-tags')">Copy</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(mode) {
+            const lTab = document.querySelectorAll('.tab-btn')[0];
+            const vTab = document.querySelectorAll('.tab-btn')[1];
+            const lView = document.getElementById('landscape-view');
+            const vView = document.getElementById('vertical-view');
+            const lVid = document.getElementById('video-16x9');
+            const vVid = document.getElementById('video-9x16');
+
+            if (mode === 'landscape') {
+                lTab.classList.add('active');
+                vTab.classList.remove('active');
+                lView.style.display = 'flex';
+                vView.style.display = 'none';
+                vVid.pause();
+                lVid.play();
+            } else {
+                vTab.classList.add('active');
+                lTab.classList.remove('active');
+                vView.style.display = 'flex';
+                vView.style.display = 'none';
+                lVid.pause();
+                vVid.play();
+            }
+        }
+
+        function copyText(elemId) {
+            const text = document.getElementById(elemId).innerText.replace('Copy', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>
+

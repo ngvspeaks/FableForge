@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local AI Animation Pipeline — Tech Showcase</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: rgba(18, 24, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --emerald: #10b981;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.10) 0%, transparent 40%);
+    }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .header { text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 40%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .subtitle { color: var(--text-muted); font-size: 15px; }
+
+    .format-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .switch-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .switch-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 950px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .video-box-16x9 {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-box-9x16 {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    video { width: 100%; height: 100%; object-fit: cover; }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .copy-block {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+      position: relative;
+    }
+    .copy-block pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e5e7eb;
+      font-family: inherit;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover { background: var(--accent); color: #fff; }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 6px;
+    }
+    @media (max-width: 768px) {
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .spec-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .spec-val { font-size: 18px; font-weight: 800; color: #60a5fa; margin-bottom: 2px; }
+    .spec-lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="badge">💻 TECH & WORKFLOW REVEAL • READY TO PUBLISH</div>
+      <h1>Local 3D Animation Studio on RTX 4050</h1>
+      <p class="subtitle">Search-Optimized Showcase Video • Zero Cloud Fees • Python + ComfyUI + FP8 Diffusion</p>
+
+      <div class="format-switcher">
+        <button id="btnShort" class="switch-btn active" onclick="setFormat('9x16')">📱 9:16 YouTube Short (1080×1920)</button>
+        <button id="btnMovie" class="switch-btn" onclick="setFormat('16x9')">🖥️ 16:9 Cinema Master (1920×1080)</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Player -->
+      <div class="video-card">
+        <div id="box9" class="video-box-9x16" style="display: block;">
+          <video id="vid9" controls playsinline autoplay loop>
+            <source src="storage/tech_showcase/shorts/local_ai_pipeline_short_9x16.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div id="box16" class="video-box-16x9" style="display: none;">
+          <video id="vid16" controls playsinline>
+            <source src="storage/tech_showcase/output/local_ai_pipeline_cinema_16x9.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div style="margin-top: 14px; text-align: center; font-size: 13px; color: var(--text-muted);" id="videoSpecs">
+          Format: <strong>9:16 Vertical Short (1080×1920)</strong> • Duration: <strong>54.9s</strong> • Size: <strong>23.3 MB</strong>
+        </div>
+      </div>
+
+      <!-- YouTube Metadata -->
+      <div class="info-card">
+        <div class="section-title">📋 YouTube Upload Pack (Copy & Paste)</div>
+
+        <div>
+          <strong style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">1. Video Title</strong>
+          <div class="copy-block" style="margin-top: 4px;">
+            <button class="copy-btn" onclick="copyText('titleText')">Copy</button>
+            <pre id="titleText">I Built a 3D Pixar Animation Studio on a Laptop RTX 4050 ($0 Cloud Fees) 🚀 #AI #Python #ComfyUI</pre>
+          </div>
+        </div>
+
+        <div>
+          <strong style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">2. Description</strong>
+          <div class="copy-block" style="margin-top: 4px;">
+            <button class="copy-btn" onclick="copyText('descText')">Copy</button>
+            <pre id="descText">How to build an autonomous 3D animation pipeline running 100% locally on a budget laptop RTX 4050 GPU (6GB VRAM).
+
+Zero cloud subscriptions, zero API fees. Powered by Python, quantized FP8 Stable Video Diffusion, and ComfyUI.
+
+Comment 'PIPELINE' below and I'll send you the open-source code and workflow! 💻🔥
+
+#AIAnimation #TextToVideo #ComfyUI #Python #MachineLearning #StableDiffusion #TechShorts #RTX4050 #GPU</pre>
+          </div>
+        </div>
+
+        <div>
+          <strong style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">3. Tags</strong>
+          <div class="copy-block" style="margin-top: 4px;">
+            <button class="copy-btn" onclick="copyText('tagsText')">Copy</button>
+            <pre id="tagsText">local ai animation, comfyui text to video, rtx 4050 ai, stable video diffusion tutorial, python ai pipeline, 3d animation ai local, free ai video generator, local comfyui workflow, ai developer</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech specs grid -->
+    <div class="section-title">⚡ Hardware & Pipeline Stack</div>
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="spec-val">RTX 4050</div>
+        <div class="spec-lbl">Laptop GPU (6GB VRAM)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-val">FP8 E4M3FN</div>
+        <div class="spec-lbl">Quantized Precision</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-val">ComfyUI + Python</div>
+        <div class="spec-lbl">Autonomous Engine</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-val">$0.00 / Free</div>
+        <div class="spec-lbl">Zero Cloud Subscriptions</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setFormat(fmt) {
+      const b9 = document.getElementById('box9');
+      const b16 = document.getElementById('box16');
+      const v9 = document.getElementById('vid9');
+      const v16 = document.getElementById('vid16');
+      const btnS = document.getElementById('btnShort');
+      const btnM = document.getElementById('btnMovie');
+      const specs = document.getElementById('videoSpecs');
+      const title = document.getElementById('titleText');
+
+      if (fmt === '9x16') {
+        b9.style.display = 'block';
+        b16.style.display = 'none';
+        btnS.classList.add('active');
+        btnM.classList.remove('active');
+        v16.pause();
+        v9.play();
+        specs.innerHTML = 'Format: <strong>9:16 Vertical Short (1080×1920)</strong> • Duration: <strong>54.9s</strong> • Size: <strong>23.3 MB</strong>';
+        title.innerText = "I Built a 3D Pixar Animation Studio on a Laptop RTX 4050 ($0 Cloud Fees) 🚀 #AI #Python #ComfyUI";
+      } else {
+        b9.style.display = 'none';
+        b16.style.display = 'block';
+        btnM.classList.add('active');
+        btnS.classList.remove('active');
+        v9.pause();
+        v16.play();
+        specs.innerHTML = 'Format: <strong>16:9 Cinema Widescreen (1920×1080)</strong> • Duration: <strong>54.9s</strong> • Size: <strong>36.8 MB</strong>';
+        title.innerText = "Building a 100% Local 3D Animation Studio on an RTX 4050 Laptop (Zero Cloud Fees)";
+      }
+    }
+
+    function copyText(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Copied to clipboard!");
+      });
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,4 @@
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\spielzeugmacher\video_clips\scene_1_16x9_en_final.mp4'
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\spielzeugmacher\video_clips\scene_2_16x9_en_final.mp4'
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\spielzeugmacher\video_clips\scene_3_16x9_en_final.mp4'
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\spielzeugmacher\video_clips\scene_4_16x9_en_final.mp4'

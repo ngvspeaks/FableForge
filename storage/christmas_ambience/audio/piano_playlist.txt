@@ -1,0 +1,3 @@
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\christmas_ambience\audio\Silent_Night_(Kevin_MacLeod)_(ISRC_USUAN1100075).oga'
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\christmas_ambience\audio\Deck_the_Halls_A_(Kevin_MacLeod)_(ISRC_USUAN1100263).oga'
+file 'C:\Users\NIBIN G VARGHESE\.gemini\antigravity-ide\scratch\text-to-video-pipeline\storage\christmas_ambience\audio\Oh_Holy_Night_(Kevin_MacLeod)_(ISRC_USUAN1100127).oga'

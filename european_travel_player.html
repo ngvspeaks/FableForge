@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>European Christmas Adventure — Alpine Animation Movie Scene</title>
+  <style>
+    :root {
+      --bg: #09121a;
+      --card: rgba(18, 30, 44, 0.85);
+      --swiss-red: #da291c;
+      --gold: #f4c430;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f0f4f8;
+      --text-muted: #9bb0c1;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(218, 41, 28, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 90% 15%, rgba(65, 140, 215, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(15, 25, 38, 0.9) 0%, transparent 60%);
+    }
+    .container {
+      max-width: 1150px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .header { text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(218, 41, 28, 0.15);
+      border: 1px solid rgba(218, 41, 28, 0.35);
+      color: #ff6b6b;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+    video { width: 100%; height: 100%; object-fit: contain; }
+    
+    .video-info {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .video-title { font-size: 20px; font-weight: 800; color: #fff; }
+    .video-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .meta-tag {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Dialogue Timeline */
+    .sidebar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dialogue-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dialogue-card:hover {
+      border-color: rgba(244, 196, 48, 0.4);
+      background: rgba(244, 196, 48, 0.08);
+      transform: translateX(4px);
+    }
+    .diag-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .diag-speaker {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .diag-time {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(244, 196, 48, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .diag-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    .shot-pill {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #cbd5e1;
+      width: fit-content;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">
+        🎬 5-Shot Animated Movie Scene
+      </div>
+      <h1>Arrival at Zermatt: The Alpine Dialogue Movie</h1>
+      <p class="subtitle">
+        Authentic cinematic animation with character acting, audio-reactive talking mouths, shot-reverse-shot editing, and ambient holiday acoustics.
+      </p>
+    </div>
+
+    <div class="main-grid">
+      <!-- Video Player -->
+      <div class="video-card">
+        <div class="video-wrapper">
+          <video id="player" controls playsinline poster="storage/european_travel/images/scene_1_swiss_alps.jpg" autoplay loop>
+            <source src="storage/european_travel/output/scene_1_swiss_alps_movie.mp4" type="video/mp4">
+            <source src="storage/european_travel/output/scene_1_swiss_alps_prototype.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Scene 1: The Swiss Mountain Express & Matterhorn Dialogue</div>
+          <div class="video-meta">
+            <span class="meta-tag">🎬 5 Cinematic Movie Shots</span>
+            <span class="meta-tag">🗣️ Multi-Character Voice Acting</span>
+            <span class="meta-tag">👄 Audio-Reactive Lip Speech</span>
+            <span class="meta-tag">☕ Leo's Steaming Cocoa Mugs</span>
+            <span class="meta-tag">❄️ Matterhorn Golden Alpenglow</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dialogue Timeline -->
+      <div class="sidebar-card">
+        <div class="section-title">
+          📜 Movie Scene Timeline
+        </div>
+
+        <div class="dialogue-card" onclick="jumpTo(0)">
+          <div class="shot-pill">Shot 1 • Wide Establishing (3.0s)</div>
+          <div class="diag-header">
+            <span class="diag-speaker">🚂 Red Glacier Express</span>
+            <span class="diag-time">0:00</span>
+          </div>
+          <div class="diag-text">Train arrives at snow-covered Zermatt platform with Matterhorn in sunset.</div>
+        </div>
+
+        <div class="dialogue-card" onclick="jumpTo(3)">
+          <div class="shot-pill">Shot 2 • Medium Shot (6.8s)</div>
+          <div class="diag-header">
+            <span class="diag-speaker">🧣 Sofia (Pointing at peak)</span>
+            <span class="diag-time">0:03</span>
+          </div>
+          <div class="diag-text">"Guys, look! The Matterhorn is real! We actually made it to Switzerland!"</div>
+        </div>
+
+        <div class="dialogue-card" onclick="jumpTo(9.8)">
+          <div class="shot-pill">Shot 3 • Medium Shot (7.0s)</div>
+          <div class="diag-header">
+            <span class="diag-speaker">☕ Leo (Carrying hot cocoa)</span>
+            <span class="diag-time">0:10</span>
+          </div>
+          <div class="diag-text">"Careful, hot chocolate coming through! Extra marshmallows for the best travel team in the world."</div>
+        </div>
+
+        <div class="dialogue-card" onclick="jumpTo(16.8)">
+          <div class="shot-pill">Shot 4 • Close-Up Shot (7.5s)</div>
+          <div class="diag-header">
+            <span class="diag-speaker">🧤 Mia (Catching snowflakes)</span>
+            <span class="diag-time">0:17</span>
+          </div>
+          <div class="diag-text">"Mmm, it smells like cinnamon and pine! Drink up, our train to Germany leaves at sunset!"</div>
+        </div>
+
+        <div class="dialogue-card" onclick="jumpTo(24.3)">
+          <div class="shot-pill">Shot 5 • Wide Finale (3.5s)</div>
+          <div class="diag-header">
+            <span class="diag-speaker">🎉 Group Celebration</span>
+            <span class="diag-time">0:24</span>
+          </div>
+          <div class="diag-text">All three friends clinking mugs, laughing, with title badge "Stop 1: Zermatt, Swiss Alps".</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const player = document.getElementById('player');
+    function jumpTo(time) {
+      player.currentTime = time;
+      player.play();
+    }
+  </script>
+</body>
+</html>

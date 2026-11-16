@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sankt Martin Laternenumzug – Neuer Mitsing-Video Player</title>
+    <style>
+        :root {
+            --bg: #0d1017;
+            --card: #161b26;
+            --border: #262f44;
+            --gold: #ffca28;
+            --gold-glow: rgba(255, 202, 40, 0.35);
+            --text: #e6edf3;
+            --muted: #8b949e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        h1 {
+            color: var(--gold);
+            font-size: 28px;
+            margin: 0 0 6px 0;
+            text-shadow: 0 2px 10px var(--gold-glow);
+        }
+        .subtitle {
+            color: #4ade80;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0;
+        }
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 22px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: var(--gold);
+            color: #111;
+            border-color: var(--gold);
+            box-shadow: 0 0 16px var(--gold-glow);
+        }
+        .content-container {
+            width: 100%;
+            max-width: 1080px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .player-wrapper {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        video {
+            width: 100%;
+            max-width: 960px;
+            border-radius: 10px;
+            background: #000;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+        }
+        video.vertical {
+            max-width: 440px;
+            max-height: 780px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+        .card h2 {
+            color: var(--gold);
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .copy-box {
+            position: relative;
+            background: #0a0d14;
+            border: 1px solid #202738;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #d1d7e0;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #232a3b;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .copy-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+        .file-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #1e2538;
+            color: var(--text);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            border: 1px solid #2e3852;
+            transition: all 0.2s;
+        }
+        .file-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏮 Sankt Martin Laternenumzug 🏮</h1>
+        <p class="subtitle">✅ NEU: Mit echtem fröhlichen Kinderchor-Gesang, festlicher Musik & vollem Inhalt!</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('landscape')">📺 16:9 Full HD Video (YouTube)</button>
+        <button class="tab-btn" onclick="switchTab('vertical')">📱 9:16 Short (Shorts / Reels / TikTok)</button>
+    </div>
+
+    <div class="content-container">
+        <!-- Landscape Player -->
+        <div id="landscape-view" class="player-wrapper">
+            <video controls autoplay loop id="video-16x9">
+                <source src="storage/st_martin/output/st_martin_laternenumzug_16x9.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Tag nicht.
+            </video>
+        </div>
+
+        <!-- Vertical Player -->
+        <div id="vertical-view" class="player-wrapper" style="display: none;">
+            <video controls loop class="vertical" id="video-9x16">
+                <source src="storage/st_martin/output/st_martin_laternenumzug_short_9x16.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Tag nicht.
+            </video>
+        </div>
+
+        <!-- File Links -->
+        <div class="card">
+            <h2>📁 Erstellte Dateien (Bereit zum Hochladen)</h2>
+            <div class="file-links">
+                <a class="file-link" href="storage/st_martin/output/st_martin_laternenumzug_16x9.mp4" target="_blank">🎬 16:9 Master Video (28.5 MB, 1080p)</a>
+                <a class="file-link" href="storage/st_martin/output/st_martin_laternenumzug_short_9x16.mp4" target="_blank">📱 9:16 Short Video (16.0 MB, Vertikal)</a>
+                <a class="file-link" href="storage/st_martin/output/st_martin_thumbnail.jpg" target="_blank">🖼️ YouTube Thumbnail (1080p)</a>
+                <a class="file-link" href="storage/st_martin/audio/st_martin_sung_master.mp3" target="_blank">🎵 Authentischer Kinderchor & Orchester-Mastertrack</a>
+            </div>
+        </div>
+
+        <!-- YouTube Metadata -->
+        <div class="card">
+            <h2>🚀 YouTube Upload Metadaten (Copy & Paste)</h2>
+            <div>
+                <b>Titel:</b>
+                <div class="copy-box" id="yt-title">Ich geh mit meiner Laterne 🏮 Die schönsten Laternenlieder zum Mitsingen (Sankt Martin 3D)<button class="copy-btn" onclick="copyText('yt-title')">Kopieren</button></div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <b>Beschreibung:</b>
+                <div class="copy-box" id="yt-desc">🏮✨ Willkommen zum großen Sankt Martin Laternenumzug! Zündet eure bunten Laternen an und singt gemeinsam mit uns die beliebtesten traditionellen deutschen Laternenlieder!
+
+In diesem liebevoll animierten 3D-Mitsingvideo erleben Kinder und Familien die magische Atmosphäre des Martinstags: Ein funkelnder Laternenumzug durch eine historische Altstadt, das wärmende Martinsfeuer und die Geschichte von Sankt Martin.
+
+⏱️ KAPITEL / TIMESTAMPS:
+0:00 - Abendglocke, Martinsfeuer & Fanfare
+0:10 - Strophe 1: „Ich geh' mit meiner Laterne...“
+0:16 - „Da oben leuchten die Sterne, und unten leuchten wir!“
+0:24 - Refrain: „Ein Lichtermeer zu Martins Ehr'! Rabimmel, rabammel, rabum!“
+0:32 - Strophe 2: „Der Hahn, der kräht, die Katz' miaut...“
+0:41 - Strophe 3: „Mein Licht ist schön, könnt ihr es sehn?“
+0:48 - Finale: „Mein Licht ist aus, ich geh' nach Haus!“
+0:54 - Festtagsgruss: Frohes Sankt-Martins-Fest!
+
+📜 LIEDTEXT ZUM MITSINGEN:
+Ich geh' mit meiner Laterne,
+und meine Laterne mit mir.
+Da oben leuchten die Sterne,
+und unten leuchten wir!
+Ein Lichtermeer zu Martins Ehr'!
+Rabimmel, rabammel, rabum!
+
+Ich geh' mit meiner Laterne,
+und meine Laterne mit mir.
+Der Hahn, der kräht, die Katz' miaut,
+Rabimmel, rabammel, rabum!
+
+Laterne, Laterne,
+Sonne, Mond und Sterne!
+Brenne auf mein Licht,
+aber nur meine liebe Laterne nicht!
+
+Mein Licht ist schön, könnt ihr es sehn?
+Mein Licht ist aus, ich geh' nach Haus!
+Rabimmel, rabammel, rabum! Rabum, bumm, bumm!
+
+✨ Wir wünschen allen Kindern, Eltern und Großeltern ein wunderschönes Laternenfest und einen gesegneten Martinstag! Teilt das Martinsbrot und seid füreinander da. ❤️
+
+#Martinstag #Laternenumzug #IchGehMitMeinerLaterne #LaterneLaterne #SanktMartin #Kinderlieder #Laternenfest #Mitsingen<button class="copy-btn" onclick="copyText('yt-desc')">Kopieren</button></div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <b>Tags:</b>
+                <div class="copy-box" id="yt-tags">ich geh mit meiner laterne, laternenlieder zum mitsingen, laterne laterne sonne mond und sterne, sankt martin lieder, laternenumzug, sankt martin ritt durch schnee und wind, martinstag kinderlieder, laternenfest kindergarten, deutsche kinderlieder, st martins day germany, rabimmel rabammel rabum, laternenlied text, sankt martin grundschule, martinszug lieder, 3d animation laternenumzug<button class="copy-btn" onclick="copyText('yt-tags')">Kopieren</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(mode) {
+            const lTab = document.querySelectorAll('.tab-btn')[0];
+            const vTab = document.querySelectorAll('.tab-btn')[1];
+            const lView = document.getElementById('landscape-view');
+            const vView = document.getElementById('vertical-view');
+            const lVid = document.getElementById('video-16x9');
+            const vVid = document.getElementById('video-9x16');
+
+            if (mode === 'landscape') {
+                lTab.classList.add('active');
+                vTab.classList.remove('active');
+                lView.style.display = 'flex';
+                vView.style.display = 'none';
+                vVid.pause();
+                lVid.play();
+            } else {
+                vTab.classList.add('active');
+                lTab.classList.remove('active');
+                vView.style.display = 'flex';
+                lView.style.display = 'none';
+                lVid.pause();
+                vVid.play();
+            }
+        }
+
+        function copyText(elemId) {
+            const text = document.getElementById(elemId).innerText.replace('Kopieren', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                alert('In die Zwischenablage kopiert!');
+            });
+        }
+    </script>
+</body>
+</html>
