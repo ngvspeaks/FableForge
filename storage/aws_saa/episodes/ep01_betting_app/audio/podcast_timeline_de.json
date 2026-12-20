@@ -1,0 +1,114 @@
+{
+  "title": "AWS SAA-C03 Masterclass: High-Throughput Wettplattform",
+  "total_duration": 279.94,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "christoph",
+      "start": 0.5,
+      "end": 30.31,
+      "duration": 29.81,
+      "slide": "slide_intro",
+      "text": "Herzlich willkommen zum ersten Deep-Dive unserer AWS Solutions Architect Associate Masterclass! Heute schauen wir uns nicht einfach trockene Theorie an, sondern eine der anspruchsvollsten Architekturen überhaupt: Eine globale Echtzeit-Sportwetten-Plattform – BetStream24. Katja, stell dir vor: 89. Minute im Champions-League-Finale. 2 Millionen gleichzeitige Nutzer, plötzlich gibt es Elfmeter! Was passiert in diesem Moment mit unserer Cloud-Infrastruktur?"
+    },
+    {
+      "turn": 2,
+      "speaker": "katja",
+      "start": 30.76,
+      "end": 55.96,
+      "duration": 25.2,
+      "slide": "slide_intro",
+      "text": "Im Grunde bricht die Hölle los! Hunderttausende Nutzer tippen innerhalb von fünf Sekunden auf Tor oder Kein Tor. Das bedeutet: Gigantische Schreibspitzen, extreme Anforderungen an Sub-Millisekunden-Latenz für die Live-Quoten und vor allem: Kein einziger Cent und keine einzige Wette darf verloren gehen. Wenn das Backend jetzt Schluckauf hat, verliert der Buchmacher Millionen."
+    },
+    {
+      "turn": 3,
+      "speaker": "christoph",
+      "start": 56.41,
+      "end": 90.32,
+      "duration": 33.91,
+      "slide": "slide_ingress",
+      "text": "Ganz genau. Schauen wir uns Schicht 1 an: Ingress und Edge. An vorderster Front steht Amazon Route 53 mit Latency-based Routing. Nutzer aus Frankfurt werden mit minimaler Latenz zu eu-central-1 geroutet. Dahinter sitzt CloudFront mit AWS WAF, um Bot-Scraper und DDoS-Angriffe an der Edge abzufangen. Und das Wichtigste für Live-Quoten: Statt ständigem Polling verbinden sich die Clients über Amazon API Gateway WebSocket APIs. Ändert sich die Quote, pushen wir sie in Millisekunden an alle aktiven Handys!"
+    },
+    {
+      "turn": 4,
+      "speaker": "katja",
+      "start": 90.77,
+      "end": 110.21,
+      "duration": 19.44,
+      "slide": "slide_sqs_fifo",
+      "text": "Kommen wir zu Schicht 2: Das Platzieren der Wette. Hier scheitern viele in der SAA-C03 Prüfung: Wenn hunderttausend Anfragen gleichzeitig auf eine relationale Datenbank treffen, kollabiert der Connection Pool sofort. Wie fangen wir diesen Tsunami architektonisch sauber ab?"
+    },
+    {
+      "turn": 5,
+      "speaker": "christoph",
+      "start": 110.66,
+      "end": 135.26,
+      "duration": 24.6,
+      "slide": "slide_sqs_fifo",
+      "text": "Die Antwort lautet: Asynchrone Entkopplung mit Amazon SQS FIFO! Über die direkte Service-Integration schreibt das API Gateway die Wetten ohne Compute-Overhead direkt in die Queue. SQS FIFO garantiert über die MessageGroupId die strikte Reihenfolge pro Match und verhindert durch die MessageDeduplicationId versehentliche Doppelwetten. Nachgelagerte ECS Fargate Worker ziehen die Batches dann kontrolliert ab."
+    },
+    {
+      "turn": 6,
+      "speaker": "katja",
+      "start": 135.71,
+      "end": 157.14,
+      "duration": 21.43,
+      "slide": "slide_databases",
+      "text": "Absolut genial. Und bei den Datenbanken setzen wir auf das Dual-Storage Pattern: Amazon ElastiCache for Redis Cluster liefert Live-Quoten mit Sub-Millisekunden-Latenz. Für die Wettscheine und Benutzer-Guthaben nutzen wir Amazon DynamoDB mit TransactWriteItems für atomare ACID-Garantie in unter 10 Millisekunden."
+    },
+    {
+      "turn": 7,
+      "speaker": "christoph",
+      "start": 157.59,
+      "end": 179.77,
+      "duration": 22.18,
+      "slide": "slide_databases",
+      "text": "Richtig! Und für die Buchhaltung und behördliche Audits läuft Amazon Aurora PostgreSQL Multi-AZ mit synchroner Replikation und Read Replicas zur Skalierung von Leseabfragen. Nach Spielende leitet Kinesis Data Firehose alle Daten in Apache Parquet konvertiert in einen S3 Data Lake, gesichert mit Glacier Vault Lock für die gesetzliche Sieben-Jahres-Aufbewahrungspflicht."
+    },
+    {
+      "turn": 8,
+      "speaker": "katja",
+      "start": 180.22,
+      "end": 204.2,
+      "duration": 23.98,
+      "slide": "slide_exam_overview",
+      "text": "Exakt diese Prinzipien bilden das Fundament unserer 50 echten Prüfungsfragen aus aktuellen SAA-C03 Dumps. Wir haben sie in die fünf zentralen Säulen aufgeteilt: Compute und Hochverfügbarkeit, Decoupling mit SQS, Datenbanken und Caching, API Gateway und Serverless, sowie Networking, Sicherheit und Disaster Recovery."
+    },
+    {
+      "turn": 9,
+      "speaker": "christoph",
+      "start": 204.65,
+      "end": 228.48,
+      "duration": 23.83,
+      "slide": "slide_exam_trap1",
+      "text": "Achtet in der Prüfung besonders auf Prüfungsfalle Nummer 1: SQS versus Kinesis! Fragt die Aufgabe nach Punkt-zu-Punkt-Verarbeitung, wo ein Worker die Nachricht löscht, wie bei Wetten oder Zahlungen, ist immer SQS die Antwort. Müssen jedoch mehrere unabhängige Anwendungen denselben Echtzeit-Datenstrom parallel lesen oder historische Daten erneut abspielen, lautet die Antwort immer Kinesis Data Streams!"
+    },
+    {
+      "turn": 10,
+      "speaker": "katja",
+      "start": 228.93,
+      "end": 251.44,
+      "duration": 22.51,
+      "slide": "slide_exam_trap2",
+      "text": "Und Prüfungsfalle Nummer 2: Multi-AZ versus Read Replicas! Multi-AZ dient ausschließlich der Ausfallsicherheit und Disaster Recovery über synchrone Replikation. Wer in der Prüfung Multi-AZ ankreuzt, um Lese-Performance für Berichte zu verbessern, liegt falsch! Dafür braucht man immer Read Replicas."
+    },
+    {
+      "turn": 11,
+      "speaker": "christoph",
+      "start": 251.89,
+      "end": 271.4,
+      "duration": 19.51,
+      "slide": "slide_conclusion",
+      "text": "Exakt so ist es! Das vollständige interaktive Dashboard mit allen 50 Prüfungsfragen, detaillierten deutschen Erklärungen und dem interaktiven Architektur-Schema steht für euch bereit. Testet euch selbst, meistert das deutsche Fachvokabular für eure Vorstellungsgespräche und holt euch die SAA-C03 Zertifizierung!"
+    },
+    {
+      "turn": 12,
+      "speaker": "katja",
+      "start": 271.85,
+      "end": 278.69,
+      "duration": 6.84,
+      "slide": "slide_conclusion",
+      "text": "Viel Erfolg beim Üben, abonniert den Kanal für Episode 2, und wir sehen uns in der Cloud!"
+    }
+  ]
+}

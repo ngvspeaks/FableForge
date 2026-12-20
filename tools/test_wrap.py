@@ -64,3 +64,4 @@ img.save("storage/gamemesh_podcast/debug/test_subtitle_card.png")
 print("Saved debug subtitle card: storage/gamemesh_podcast/debug/test_subtitle_card.png")
 print(f"Lines rendered: {lines}")
 print(f"Bbox widths: {[font_text.getbbox(l)[2] - font_text.getbbox(l)[0] for l in lines]}")
+

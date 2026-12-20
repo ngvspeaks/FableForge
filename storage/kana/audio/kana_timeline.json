@@ -1,0 +1,66 @@
+{
+  "total_duration": 117.11,
+  "speech_end": 111.61,
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Das Fest und die drohende Schande",
+      "text": "Stell dir vor: Die prächtigste Hochzeit des Landes – Musik, Tanz und fröhliche Gäste. Doch plötzlich bricht im Hinterzimmer die pure Panik aus: Der Wein ist leer! In jener Zeit eine unheilbare Schande, die dem jungen Brautpaar das Fest für immer ruinieren würde.",
+      "start_s": 2.5,
+      "end_s": 20.16,
+      "duration": 17.66,
+      "image": "scene_wedding_celebration",
+      "file": "storage/kana/audio\\scene_1_1.mp3"
+    },
+    {
+      "scene": 2,
+      "title": "Marias Vertrauen",
+      "text": "Mitten in der Ratlosigkeit wendet sich Maria an ihren Sohn Jesus. Sie weiß, was sonst niemand ahnt. Zu den nervösen Dienern flüstert sie die Worte vollkommenen Vertrauens: 'Was er euch sagt, das tut!'",
+      "start_s": 21.26,
+      "end_s": 35.66,
+      "duration": 14.4,
+      "image": "scene_wedding_celebration",
+      "file": "storage/kana/audio\\scene_2_2.mp3"
+    },
+    {
+      "scene": 3,
+      "title": "Der scheinbar unmögliche Befehl",
+      "text": "Jesus blickt auf sechs gewaltige Krüge aus Stein – für rituelle Waschungen gedacht. 'Füllt diese Krüge mit Wasser bis an den Rand!' Sechshundert Liter kaltes Brunnenwasser schleppen die Diener herbei. Wie soll gewöhnliches Wasser eine Hochzeitsfeier retten?",
+      "start_s": 36.76,
+      "end_s": 53.8,
+      "duration": 17.04,
+      "image": "scene_water_to_wine",
+      "file": "storage/kana/audio\\scene_3_3.mp3"
+    },
+    {
+      "scene": 4,
+      "title": "Das erste Wunder",
+      "text": "Jesus hebt die Hand und spricht: 'Schöpft nun und bringt es dem Festleiter!' Als der Diener die Kanne neigt, geschieht das Unfassbare: Kein Wasser fließt, sondern tiefdunkler, herrlich duftender Wein – purer rubinroter Glanz, der wie flüssiges Licht funkelt! Das allererste Wunder Jesu!",
+      "start_s": 54.9,
+      "end_s": 73.84,
+      "duration": 18.94,
+      "image": "scene_water_to_wine",
+      "file": "storage/kana/audio\\scene_4_4.mp3"
+    },
+    {
+      "scene": 5,
+      "title": "Das Erstaunen des Festleiters",
+      "text": "Der Speisemeister nimmt einen Schluck und reißt ungläubig die Augen auf. Er eilt zum Bräutigam und ruft voller Begeisterung: 'Jeder reicht zuerst den besten Wein und später den geringeren. Doch du hast den allerbesten Wein bis jetzt aufgehoben!'",
+      "start_s": 74.94,
+      "end_s": 90.64,
+      "duration": 15.7,
+      "image": "scene_master_tasting",
+      "file": "storage/kana/audio\\scene_5_5.mp3"
+    },
+    {
+      "scene": 6,
+      "title": "Freude im Überfluss & Kanal-Aufruf",
+      "text": "Aus einer drohenden Katastrophe wurde das fröhlichste Fest aller Zeiten. Wo Jesus ist, verwandelt er Mangel in Überfluss und Traurigkeit in überströmende Freude! Hat dich dieses Wunder berührt? Dann lass ein Like da und abonniere diesen Kanal für mehr lebendige Bibelgeschichten in 3D!",
+      "start_s": 91.74,
+      "end_s": 111.61,
+      "duration": 19.87,
+      "image": "scene_master_tasting",
+      "file": "storage/kana/audio\\scene_6_6.mp3"
+    }
+  ]
+}

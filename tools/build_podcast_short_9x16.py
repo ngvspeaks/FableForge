@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 GameMesh AI 9:16 Vertical Short Video Engine (1080x1920, 30fps)
-Focuses on the viral 55-second architecture highlight:
+Focuses on the viral architecture highlight:
 - Java 23 & Spring Boot 3.4
 - RabbitMQ topic exchanges (10,000 events/sec)
 - Spring AI ChatClient autonomous telemetry agent
@@ -77,7 +77,7 @@ slides = {
     "slide_ai": cv2.imread(os.path.join(img_dir, "slide_ai.png"), cv2.IMREAD_UNCHANGED),
 }
 
-# Resize host cards for vertical layout: 300x420
+# Resize host cards for vertical layout: 280x390
 def resize_rgba(img, nw, nh):
     return cv2.resize(img, (nw, nh), interpolation=cv2.INTER_AREA)
 
@@ -97,19 +97,18 @@ base_bg = np.zeros((out_h, out_w, 3), dtype=np.uint8)
 base_bg[:] = (12, 16, 26)
 
 font_top = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 34)
-font_badge = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 26)
-font_sub1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 40)
-font_sub2 = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 32)
+font_badge = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 24)
+font_sub = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 36)
 
 pil_base = Image.fromarray(cv2.cvtColor(base_bg, cv2.COLOR_BGR2RGB))
 draw = ImageDraw.Draw(pil_base)
 
 # Top Bar Badge
 draw.rounded_rectangle([60, 50, out_w - 60, 120], radius=24, fill=(239, 68, 68, 40), outline=(239, 68, 68), width=2)
-top_lbl = "🔥 ARCHITECTURE SPOTLIGHT • ZERO LATENCY"
+top_lbl = "ARCH SPOTLIGHT • ZERO LATENCY"
 tl_box = font_badge.getbbox(top_lbl)
 tl_w = tl_box[2] - tl_box[0]
-draw.text(((out_w - tl_w)//2, 70), top_lbl, font=font_badge, fill=(239, 68, 68))
+draw.text(((out_w - tl_w)//2, 72), top_lbl, font=font_badge, fill=(239, 68, 68))
 
 # Big Hook Title
 hook_title = "Inside GameMesh AI's Backbone"
@@ -119,42 +118,108 @@ draw.text(((out_w - hk_w)//2, 140), hook_title, font=font_top, fill=(255, 255, 2
 
 base_bgr = cv2.cvtColor(np.array(pil_base), cv2.COLOR_RGB2BGR)
 
-# Pre-render Subtitles for Short
-cached_subs = []
-sub_x1, sub_y1 = 60, 1480
+# Create Subtitle Chunks with natural pacing and auto-wrap to prevent any overflow
+sub_x1, sub_y1 = 60, 1460
 sub_x2, sub_y2 = 1020, 1720
+max_text_w = 840
 
-for item in short_turns:
+def build_chunks(turns, max_words=8):
+    chunks = []
+    for turn in turns:
+        words = turn["text"].split()
+        tot_w = len(words)
+        turn_start = turn["start_s"] - seg_start
+        turn_end = turn["end_s"] - seg_start
+        dur = turn_end - turn_start
+        
+        c_list = []
+        curr = []
+        for w in words:
+            curr.append(w)
+            has_punct = w.endswith(('.', '!', '?', ';', ':'))
+            has_comma = w.endswith(',') and len(curr) >= 5
+            is_long = len(curr) >= max_words
+            if has_punct or has_comma or is_long:
+                c_list.append(" ".join(curr))
+                curr = []
+        if curr:
+            c_list.append(" ".join(curr))
+            
+        t_ptr = turn_start
+        for c_text in c_list:
+            c_len = len(c_text.split())
+            c_dur = dur * (c_len / tot_w)
+            chunks.append({
+                "turn": turn["turn"],
+                "speaker": turn["speaker"],
+                "slide": turn["slide"],
+                "start_s": t_ptr,
+                "end_s": t_ptr + c_dur,
+                "text": c_text
+            })
+            t_ptr += c_dur
+    return chunks
+
+short_chunks = build_chunks(short_turns, max_words=8)
+cached_subs = []
+
+for item in short_chunks:
     speaker = item["speaker"]
     raw_text = item["text"]
-    rel_start = item["start_s"] - seg_start
-    rel_end = item["end_s"] - seg_start
+    rel_start = item["start_s"]
+    rel_end = item["end_s"]
     
+    # Auto-wrap words into lines strictly <= max_text_w
     words = raw_text.split()
-    half = len(words) // 2
-    line1 = " ".join(words[:half])
-    line2 = " ".join(words[half:])
-    
-    spk_tag = "🎙️ ALEX [Product Strategist]" if speaker == "alex" else "🎧 ELENA [Systems Architect]"
+    lines = []
+    curr = []
+    for w in words:
+        cand = " ".join(curr + [w])
+        bw = font_sub.getbbox(cand)[2] - font_sub.getbbox(cand)[0]
+        if bw > max_text_w:
+            lines.append(" ".join(curr))
+            curr = [w]
+        else:
+            curr.append(w)
+    if curr:
+        lines.append(" ".join(curr))
+        
+    spk_label = "ALEX  [Product Strategist]" if speaker == "alex" else "ELENA  [Systems Architect]"
     spk_color = (16, 185, 129) if speaker == "alex" else (168, 85, 247)
     
     img = Image.new("RGBA", (out_w, out_h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     
-    d.rounded_rectangle([sub_x1, sub_y1, sub_x2, sub_y2], radius=24, fill=(14, 18, 30, 235), outline=spk_color, width=3)
-    d.rounded_rectangle([sub_x1 + 30, sub_y1 - 22, sub_x1 + 440, sub_y1 + 22], radius=10, fill=(20, 28, 44, 255), outline=spk_color, width=2)
-    d.text((sub_x1 + 48, sub_y1 - 16), spk_tag, font=font_badge, fill=spk_color)
+    # Subtitle Card Box
+    d.rounded_rectangle([sub_x1, sub_y1, sub_x2, sub_y2], radius=24, fill=(14, 18, 30, 240), outline=spk_color, width=3)
     
-    b1 = font_sub1.getbbox(line1)
-    w1 = b1[2] - b1[0]
-    d.text(((out_w - w1)//2 + 2, sub_y1 + 48), line1, font=font_sub1, fill=(0, 0, 0, 220))
-    d.text(((out_w - w1)//2, sub_y1 + 46), line1, font=font_sub1, fill=(255, 235, 110, 255))
+    # Speaker Pill Badge (with sharp vector dot, NO missing emoji tofu)
+    pill_w = font_badge.getbbox(spk_label)[2] - font_badge.getbbox(spk_label)[0] + 60
+    pill_x1 = sub_x1 + 30
+    pill_y1 = sub_y1 - 22
+    pill_x2 = pill_x1 + pill_w
+    pill_y2 = sub_y1 + 22
+    d.rounded_rectangle([pill_x1, pill_y1, pill_x2, pill_y2], radius=12, fill=(20, 28, 44, 255), outline=spk_color, width=2)
+    # Glowing dot
+    d.ellipse([pill_x1 + 16, pill_y1 + 15, pill_x1 + 28, pill_y1 + 27], fill=spk_color)
+    d.text((pill_x1 + 38, pill_y1 + 8), spk_label, font=font_badge, fill=spk_color)
     
-    b2 = font_sub2.getbbox(line2)
-    w2 = b2[2] - b2[0]
-    d.text(((out_w - w2)//2 + 2, sub_y1 + 112), line2, font=font_sub2, fill=(0, 0, 0, 200))
-    d.text(((out_w - w2)//2, sub_y1 + 110), line2, font=font_sub2, fill=(230, 240, 255, 255))
+    # Render Text lines vertically centered inside the box
+    line_h = 48
+    total_text_h = len(lines) * line_h
+    start_y = sub_y1 + (sub_y2 - sub_y1 - total_text_h) // 2 + 10
     
+    for idx, line in enumerate(lines):
+        b = font_sub.getbbox(line)
+        lw = b[2] - b[0]
+        lx = (out_w - lw) // 2
+        ly = start_y + idx * line_h
+        # Shadow
+        d.text((lx + 2, ly + 2), line, font=font_sub, fill=(0, 0, 0, 220))
+        # Text (Gold highlight for line 0, crisp white for line 1+)
+        txt_col = (255, 238, 120) if idx == 0 else (235, 245, 255)
+        d.text((lx, ly), line, font=font_sub, fill=txt_col)
+        
     rgba = np.array(img, dtype=np.uint8)
     cached_subs.append({
         "turn": item["turn"],
@@ -165,6 +230,8 @@ for item in short_turns:
         "bgr": rgba[:, :, :3],
         "alpha": rgba[:, :, 3].astype(np.float32) / 255.0
     })
+
+print(f"Pre-rendered {len(cached_subs)} perfectly-bounded subtitle overlays for 9:16 Short.")
 
 # FFmpeg command for 9:16 Short
 cmd = [
@@ -198,7 +265,7 @@ num_bars = 36
 vis_w = 640
 bar_w = vis_w // num_bars
 vis_center_x = out_w // 2
-vis_base_y = 1380
+vis_base_y = 1360
 vis_start_x = vis_center_x - (num_bars * bar_w) // 2
 
 for frame_idx in range(total_frames):
@@ -258,4 +325,3 @@ proc.stdin.close()
 proc.wait()
 
 print(f"9:16 Short Complete: {out_short} ({os.path.getsize(out_short)/(1024*1024):.2f} MB)")
-

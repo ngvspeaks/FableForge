@@ -1,0 +1,66 @@
+{
+  "total_duration": 117.59,
+  "speech_end": 111.59,
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Der gefährliche Weg",
+      "text": "Es war einmal ein Mann, der von Jerusalem hinabzog nach Jericho. Der Weg führte durch eine raue, felsige Wüste, bekannt für seine steilen Schluchten und lauernden Gefahren.",
+      "start_s": 3.0,
+      "end_s": 14.83,
+      "duration": 11.83,
+      "image": "scene_traveler_road",
+      "file": "storage/samariter/audio\\scene_1_1.mp3"
+    },
+    {
+      "scene": 2,
+      "title": "Der Überfall",
+      "text": "Plötzlich sprangen Räuber aus dem Hinterhalt! Sie überfielen den wehrlosen Wanderer, raubten ihm alles, schlugen ihn nieder und ließen ihn halbtot am staubigen Wegesrand liegen.",
+      "start_s": 16.03,
+      "end_s": 27.43,
+      "duration": 11.4,
+      "image": "scene_traveler_road",
+      "file": "storage/samariter/audio\\scene_2_2.mp3"
+    },
+    {
+      "scene": 3,
+      "title": "Priester und Levit gehen vorüber",
+      "text": "Zufällig kam ein Priester denselben Weg herab. Er sah den schwer verletzten Mann – doch anstatt zu helfen, wechselte er auf die andere Straßenseite und ging schnell vorüber. Bald darauf kam auch ein Levit, ein Gelehrter des Tempels. Er trat heran, blickte auf den Mann – und eilte ebenfalls weiter.",
+      "start_s": 28.63,
+      "end_s": 48.69,
+      "duration": 20.06,
+      "image": "samariter_helping_scene",
+      "file": "storage/samariter/audio\\scene_3_3.mp3"
+    },
+    {
+      "scene": 4,
+      "title": "Barmherzigkeit kennt keine Grenzen",
+      "text": "Da ritt ein Samariter des Weges. In jener Zeit galten Samariter und Juden als Feinde. Doch als der Samariter den Verwundeten sah, zögerte er keine Sekunde. Tiefes Mitgefühl erfüllte sein Herz. Er eilte zu ihm, kniete nieder, linderte seine Schmerzen mit reinem Öl und Wein und verband behutsam seine Wunden.",
+      "start_s": 49.89,
+      "end_s": 72.59,
+      "duration": 22.7,
+      "image": "samariter_helping_scene",
+      "file": "storage/samariter/audio\\scene_4_4.mp3"
+    },
+    {
+      "scene": 5,
+      "title": "Die Herberge und die Nächstenliebe",
+      "text": "Er hob den geschwächten Mann vorsichtig auf sein eigenes Reittier und brachte ihn zu einer sicheren Herberge, wo er die ganze Nacht an seinem Bett wachte. Am nächsten Morgen gab er dem Wirt zwei Silbermünzen und sprach: 'Pflege ihn gut. Und was du mehr aufwendest, will ich dir bezahlen, wenn ich zurückkomme.'",
+      "start_s": 73.79,
+      "end_s": 93.49,
+      "duration": 19.7,
+      "image": "scene_inn_sunset",
+      "file": "storage/samariter/audio\\scene_5_5.mp3"
+    },
+    {
+      "scene": 6,
+      "title": "Die zeitlose Lehre",
+      "text": "Jesus fragte: 'Wer von diesen dreien war nun dem der Nächste, der unter die Räuber gefallen war?' Der Gelehrte antwortete: 'Der, der Barmherzigkeit an ihm geübt hat.' Da sprach Jesus zu ihm: 'So gehe auch du hin – und handle ebenso.'",
+      "start_s": 94.69,
+      "end_s": 111.59,
+      "duration": 16.9,
+      "image": "samariter_helping_scene",
+      "file": "storage/samariter/audio\\scene_6_6.mp3"
+    }
+  ]
+}

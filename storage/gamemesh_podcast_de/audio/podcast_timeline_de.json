@@ -1,0 +1,206 @@
+{
+  "total_duration": 379.61,
+  "speech_end": 372.11,
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "alex",
+      "start_s": 3.5,
+      "end_s": 26.06,
+      "duration": 22.56,
+      "text": "Willkommen zurück bei Zero Latency! Elena, mal eine Frage, die wohl jeder Gamer oder Entwickler schon mal laut in den Raum geschrien hat: Hast du jemals einen entscheidenden 1v3-Clutch in Valorant oder Counter-Strike wegen eines kurzen Rucklers verloren, wolltest dich auf Reddit beschweren, und alle antworteten nur: 'Skill Issue, besorg dir besseres Internet'?",
+      "slide": "slide_intro",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_01_alex.mp3"
+    },
+    {
+      "turn": 2,
+      "speaker": "elena",
+      "start_s": 26.44,
+      "end_s": 48.09,
+      "duration": 21.65,
+      "text": "Oh, absolut! Mehrmals. Und das Frustrierendste daran ist: Man weiß genau, dass der Server Pakete verloren hat oder die Physik-Engine kurz hing. Aber diese Daten liegen eingesperrt in internen Datadog- oder Sentry-Dashboards, die Entwickler erst drei Wochen später sehen.",
+      "slide": "slide_intro",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_02_elena.mp3"
+    },
+    {
+      "turn": 3,
+      "speaker": "alex",
+      "start_s": 48.47,
+      "end_s": 68.73,
+      "duration": 20.26,
+      "text": "Ganz genau! Maschinentelemetrie und die Gaming-Community leben in zwei völlig getrennten Welten. Auf der einen Seite tote Metriken in Grafana, auf der anderen Seite toxische Reddit-Threads ohne jeden Kontext. Aber heute stellen wir eine neue Plattform vor, die genau das ändert: GameMesh AI.",
+      "slide": "slide_intro",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_03_alex.mp3"
+    },
+    {
+      "turn": 4,
+      "speaker": "elena",
+      "start_s": 69.11,
+      "end_s": 87.09,
+      "duration": 17.98,
+      "text": "GameMesh AI. Der Slogan hat mich sofort begeistert: 'Das weltweit erste KI-kuratierte, ereignisgesteuerte soziale Netzwerk für Gaming.' Stellt euch vor: Twitch, Reddit und Datadog vereint in einer einzigen Echtzeit-Arena.",
+      "slide": "slide_overview",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_04_elena.mp3"
+    },
+    {
+      "turn": 5,
+      "speaker": "alex",
+      "start_s": 87.47,
+      "end_s": 94.89,
+      "duration": 7.42,
+      "text": "Erklär uns mal genau, was passiert, wenn man mit GameMesh verbunden ist. Was erlebt der Spieler?",
+      "slide": "slide_overview",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_05_alex.mp3"
+    },
+    {
+      "turn": 6,
+      "speaker": "elena",
+      "start_s": 95.27,
+      "end_s": 122.2,
+      "duration": 26.93,
+      "text": "Stell dir vor: Du bist in einer brenzligen 1v3-Situation. Währenddessen streamen GameMesh-Hooks Live-Events in eine asynchrone Pipeline. Wenn du einen unglaublichen Clutch holst, erkennt ein autonomer KI-Agent die Anomalie in den Telemetriedaten, schneidet den Kontext aus, generiert einen Story-Highlight und postet ihn innerhalb von Millisekunden in den Community-Feed.",
+      "slide": "slide_clutch",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_06_elena.mp3"
+    },
+    {
+      "turn": 7,
+      "speaker": "alex",
+      "start_s": 122.58,
+      "end_s": 130.45,
+      "duration": 7.87,
+      "text": "Warte mal – man muss also nicht mehr zwei Stunden VOD-Aufnahmen manuell durchsuchen, um den Zehn-Sekunden-Clip zu finden?",
+      "slide": "slide_clutch",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_07_alex.mp3"
+    },
+    {
+      "turn": 8,
+      "speaker": "elena",
+      "start_s": 130.83,
+      "end_s": 163.95,
+      "duration": 33.12,
+      "text": "Überhaupt kein Suchen mehr! Aber das Geniale ist: Es funktioniert nicht nur für Highlights, sondern auch für Probleme. Wenn eine ganze Lobby einen 300-Millisekunden-Lag hat, wartet GameMesh nicht auf wütende Tweets. Das System postet sofort eine automatische Community-Meldung: 'Lobby 402 hatte 42 Prozent Paketverlust.' Die Spieler bekommen sofort Gewissheit – und die Entwickler erhalten automatisch einen Incident-Report!",
+      "slide": "slide_alerts",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_08_elena.mp3"
+    },
+    {
+      "turn": 9,
+      "speaker": "alex",
+      "start_s": 164.33,
+      "end_s": 178.18,
+      "duration": 13.85,
+      "text": "Das beendet endlich die toxischen Schuldzuweisungen! Aber unsere Hörer wollen natürlich wissen, was unter der Haube steckt: Wie verarbeitet GameMesh tausende Events pro Sekunde, ohne dass die Benutzeroberfläche einfriert?",
+      "slide": "slide_arch",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_09_alex.mp3"
+    },
+    {
+      "turn": 10,
+      "speaker": "elena",
+      "start_s": 178.56,
+      "end_s": 207.05,
+      "duration": 28.49,
+      "text": "Hier wird die Architektur richtig spannend. Das Backend basiert auf modernstem Java 23 und Spring Boot 3.4, gekoppelt mit asynchronen RabbitMQ Topic Exchanges. Die Gameserver senden schlanke Telemetrie-Payloads, und Topic-Queues verteilen sie parallel an dedizierte Worker-Pools. Wir sprechen hier von tausenden Events pro Sekunde bei minimalem Overhead.",
+      "slide": "slide_arch",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_10_elena.mp3"
+    },
+    {
+      "turn": 11,
+      "speaker": "alex",
+      "start_s": 207.43,
+      "end_s": 218.76,
+      "duration": 11.33,
+      "text": "Und wie passt die KI in diese Pipeline? Normalerweise führt das Senden von Echtzeit-Streaming-Daten an ein großes Sprachmodell doch zu enormen Latenzen oder Rate-Limit-Fehlern.",
+      "slide": "slide_ai",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_11_alex.mp3"
+    },
+    {
+      "turn": 12,
+      "speaker": "elena",
+      "start_s": 219.14,
+      "end_s": 249.79,
+      "duration": 30.65,
+      "text": "Ganz genau! Man hat hier nicht einfach eine LLM-API drangeklebt. GameMesh nutzt Spring AI ChatClient als autonomen Agenten. Der Agent liest strukturierte Schemas – wie Paketverlustraten, Physik-Fehlercodes oder Chatprotokolle – und wendet intelligentes Prompt Chaining an. Er berechnet einen Schweregrad, analysiert die Stimmung, formuliert packende Headlines und liefert direkt technische Handlungsempfehlungen.",
+      "slide": "slide_ai",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_12_elena.mp3"
+    },
+    {
+      "turn": 13,
+      "speaker": "alex",
+      "start_s": 250.17,
+      "end_s": 259.19,
+      "duration": 9.02,
+      "text": "Und was passiert, wenn die Cloud-KI mal ausfällt oder einen 503-Fehler wirft? Bricht dann der gesamte Feed zusammen?",
+      "slide": "slide_resilience",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_13_alex.mp3"
+    },
+    {
+      "turn": 14,
+      "speaker": "elena",
+      "start_s": 259.57,
+      "end_s": 284.89,
+      "duration": 25.32,
+      "text": "Keineswegs. Die Entwickler haben eine extrem robuste Ausfallsicherheit eingebaut: Exponentielles Backoff mit Dead-Letter Queues isoliert fehlerhafte Nachrichten sofort. Und falls die Cloud-KI komplett offline ist, greift blitzschnell eine lokale, regelbasierte Heuristik. Für den Nutzer gibt es niemals Ladekreise oder fehlerhafte Feeds.",
+      "slide": "slide_resilience",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_14_elena.mp3"
+    },
+    {
+      "turn": 15,
+      "speaker": "alex",
+      "start_s": 285.27,
+      "end_s": 295.49,
+      "duration": 10.22,
+      "text": "Das ist echte Enterprise-Architektur. Und ein weiteres Feature hat mich beim Testen absolut umgehauen: die interaktive Demo-Aufnahme direkt im Browser.",
+      "slide": "slide_demo",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_15_alex.mp3"
+    },
+    {
+      "turn": 16,
+      "speaker": "elena",
+      "start_s": 295.87,
+      "end_s": 321.5,
+      "duration": 25.63,
+      "text": "Oh, der 1-Klick-Walkthrough! Normalerweise muss man OBS oder QuickTime öffnen, um eine Demo aufzuzeichnen. GameMesh hat eine native MediaRecorder-Engine mit virtuellem Mauszeiger direkt im DOM integriert. Ein Klick, und die Web-App führt eine automatische Tour durch alle Features vor und exportiert sofort ein gestochen scharfes WebM-Video!",
+      "slide": "slide_demo",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_16_elena.mp3"
+    },
+    {
+      "turn": 17,
+      "speaker": "alex",
+      "start_s": 321.88,
+      "end_s": 334.62,
+      "duration": 12.74,
+      "text": "Es ist wirklich selten, ein Projekt zu sehen, das ein echtes Problem der Gaming-Community löst und gleichzeitig mit Java 23, RabbitMQ und Spring AI modernste verteilte Systeme demonstriert.",
+      "slide": "slide_conclusion",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_17_alex.mp3"
+    },
+    {
+      "turn": 18,
+      "speaker": "elena",
+      "start_s": 335.0,
+      "end_s": 348.46,
+      "duration": 13.46,
+      "text": "GameMesh AI beweist: Telemetriedaten gehören nicht in geheime Silos. Wenn wir Daten demokratisieren, beheben wir nicht nur Bugs schneller – wir schaffen eine völlig neue Gaming-Kultur.",
+      "slide": "slide_conclusion",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_18_elena.mp3"
+    },
+    {
+      "turn": 19,
+      "speaker": "alex",
+      "start_s": 348.84,
+      "end_s": 368.95,
+      "duration": 20.11,
+      "text": "Dem ist nichts hinzuzufügen. An alle unsere Hörer – egal ob ihr Software-Entwickler, Esportler oder Studio-Leads seid: Schaut euch GameMesh AI an! Den Link zum GitHub-Repository findet ihr in der Beschreibung. Bis zum nächsten Mal bei Zero Latency: Haltet euren Ping niedrig und eure Framerate hoch!",
+      "slide": "slide_conclusion",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_19_alex.mp3"
+    },
+    {
+      "turn": 20,
+      "speaker": "elena",
+      "start_s": 369.33,
+      "end_s": 372.11,
+      "duration": 2.78,
+      "text": "Wir sehen uns in der Arena!",
+      "slide": "slide_conclusion",
+      "file": "storage/gamemesh_podcast_de/audio/stems\\turn_20_elena.mp3"
+    }
+  ]
+}

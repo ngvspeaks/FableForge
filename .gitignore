@@ -34,3 +34,8 @@ storage/**/*.aac
 storage/**/*.m4a
 storage/**/*.webm
 storage/**/*.oga
+
+# scratch renders and rejected drafts
+storage/**/debug/
+storage/**/_rejected/
+storage/**/_alt_*

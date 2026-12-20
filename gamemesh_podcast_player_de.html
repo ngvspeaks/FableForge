@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Latency Episode 42: GameMesh AI (Deutsch Edition / B2-C1)</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #151c2c;
+            --border: #232d42;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --gold: #f59e0b;
+            --green: #10b981;
+            --purple: #a855f7;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+            max-width: 900px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 10px #ef4444;
+        }
+        h1 {
+            color: #fff;
+            font-size: 30px;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+        h1 span {
+            color: var(--gold);
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #0b0f19;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .content-container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .player-wrapper {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        video {
+            width: 100%;
+            max-width: 1020px;
+            border-radius: 12px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        video.vertical {
+            max-width: 440px;
+            max-height: 780px;
+        }
+        .hosts-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 18px;
+            width: 100%;
+            max-width: 1020px;
+        }
+        .host-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .host-pill.alex { border-left: 4px solid var(--green); }
+        .host-pill.elena { border-left: 4px solid var(--purple); }
+        .host-name { font-weight: 700; font-size: 15px; }
+        .host-role { font-size: 13px; color: var(--muted); }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+        .card h2 {
+            color: var(--gold);
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .file-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a2235;
+            color: var(--text);
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #2d3b59;
+            transition: all 0.2s;
+        }
+        .file-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .copy-box {
+            position: relative;
+            background: #090d16;
+            border: 1px solid #1e283d;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1e283d;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover {
+            background: var(--accent);
+            color: #0b0f19;
+        }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .vocab-item {
+            background: #0d1322;
+            border: 1px solid #1e293b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+        .vocab-de { color: var(--accent); font-weight: 700; }
+        .vocab-en { color: var(--muted); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">
+            <span class="dot"></span>
+            <span>🇩🇪 DEUTSCH LERNEN MIT TECH • ZERO LATENCY</span>
+        </div>
+        <h1>GameMesh AI: <span>Echtzeit-Telemetrie & Gaming</span></h1>
+        <p class="subtitle">Ein 2-Host Tech Talk Podcast auf Deutsch (B2/C1) über moderne Systemarchitektur mit Java 23, RabbitMQ und Spring AI.</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('landscape')">📺 16:9 Studio-Folge (YouTube)</button>
+        <button class="tab-btn" onclick="switchTab('vertical')">📱 9:16 Architektur Short (Shorts / Reels)</button>
+    </div>
+
+    <div class="content-container">
+        <!-- Landscape Player -->
+        <div id="landscape-view" class="player-wrapper">
+            <video controls autoplay loop id="video-16x9">
+                <source src="storage/gamemesh_podcast_de/output/gamemesh_podcast_16x9_de.mp4" type="video/mp4">
+                Dein Browser unterstützt dieses Video nicht.
+            </video>
+            <div class="hosts-bar">
+                <div class="host-pill alex">
+                    <span style="font-size: 24px;">🎙️</span>
+                    <div>
+                        <div class="host-name" style="color: var(--green);">Alex Vance (Christoph)</div>
+                        <div class="host-role">Product Strategist & Fragesteller</div>
+                    </div>
+                </div>
+                <div class="host-pill elena">
+                    <span style="font-size: 24px;">🎧</span>
+                    <div>
+                        <div class="host-name" style="color: var(--purple);">Elena Rostova (Tanja)</div>
+                        <div class="host-role">Distributed Systems Architect & Gamerin</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vertical Player -->
+        <div id="vertical-view" class="player-wrapper" style="display: none;">
+            <video controls loop class="vertical" id="video-9x16">
+                <source src="storage/gamemesh_podcast_de/output/gamemesh_podcast_short_9x16_de.mp4" type="video/mp4">
+                Dein Browser unterstützt dieses Video nicht.
+            </video>
+        </div>
+
+        <!-- File Links -->
+        <div class="card">
+            <h2>📁 Generierte Deutsche Master-Assets</h2>
+            <div class="file-links">
+                <a class="file-link" href="storage/gamemesh_podcast_de/output/gamemesh_podcast_16x9_de.mp4" target="_blank">🎬 16:9 Deutsche Studio-Folge (1080p)</a>
+                <a class="file-link" href="storage/gamemesh_podcast_de/output/gamemesh_podcast_short_9x16_de.mp4" target="_blank">📱 9:16 Deutscher Architektur Short (1080x1920)</a>
+                <a class="file-link" href="storage/gamemesh_podcast_de/output/gamemesh_podcast_thumbnail_de.jpg" target="_blank">🖼️ Deutsches 1080p YouTube Thumbnail</a>
+                <a class="file-link" href="storage/gamemesh_podcast_de/audio/gamemesh_podcast_master_de.mp3" target="_blank">🎵 Master Stereo Audio MP3 (192kbps)</a>
+                <a class="file-link" href="storage/gamemesh_podcast_de/audio/podcast_timeline_de.json" target="_blank">⏱️ Deutsche Timeline JSON</a>
+            </div>
+        </div>
+
+        <!-- Tech Vocabulary for German Learners -->
+        <div class="card">
+            <h2>📖 Tech-Vokabular für Deutschlerner (Fachsprache Informatik)</h2>
+            <div class="vocab-grid">
+                <div class="vocab-item"><div class="vocab-de">ereignisgesteuert</div><div class="vocab-en">event-driven</div></div>
+                <div class="vocab-item"><div class="vocab-de">der Mikro-Ruckler</div><div class="vocab-en">micro-stutter / frame drop</div></div>
+                <div class="vocab-item"><div class="vocab-de">die Telemetriedaten</div><div class="vocab-en">telemetry data</div></div>
+                <div class="vocab-item"><div class="vocab-de">die Warteschlange</div><div class="vocab-en">message queue</div></div>
+                <div class="vocab-item"><div class="vocab-de">die Ausfallsicherheit</div><div class="vocab-en">resilience / fault-tolerance</div></div>
+                <div class="vocab-item"><div class="vocab-de">der Schweregrad</div><div class="vocab-en">severity level / impact score</div></div>
+                <div class="vocab-item"><div class="vocab-de">der Paketverlust</div><div class="vocab-en">packet loss</div></div>
+                <div class="vocab-item"><div class="vocab-de">verteilte Systeme</div><div class="vocab-en">distributed systems</div></div>
+            </div>
+        </div>
+
+        <!-- YouTube Metadata German -->
+        <div class="card">
+            <h2>🚀 YouTube Studio Copy & Paste Paket (Deutsch)</h2>
+            <div>
+                <b>Titel (Optimiert für Tech & Deutschlerner):</b>
+                <div class="copy-box" id="yt-title">Deutsch lernen mit Tech: Warum Telemetriedaten ins Social Web gehören — Inside GameMesh AI (Java 23 & Spring AI)<button class="copy-btn" onclick="copyText('yt-title')">Kopieren</button></div>
+            </div>
+
+            <div style="margin-top: 18px;">
+                <b>Beschreibung (Inklusive Zeitstempel & Vokabelhilfen):</b>
+                <div class="copy-box" id="yt-desc">🇩🇪 Deutsch lernen für Software-Entwickler & Tech-Profis (B2/C1 mit deutschen Untertiteln)!
+
+Was passiert, wenn deine Spielabstürze, Server-Lag-Spikes und legendären 1v3-Clutches nicht mehr in internen Datadog-Dashboards verstauben, sondern direkt in deinem Community-Feed landen?
+
+In dieser Folge von Zero Latency sprechen Alex und Elena über GameMesh AI: das weltweit erste KI-kuratierte, ereignisgesteuerte soziale Netzwerk für Gaming. Wir zerlegen die moderne Systemarchitektur auf Basis von Java 23, Spring Boot 3.4, RabbitMQ Topic Exchanges und autonomen Spring AI ChatClient-Agenten.
+
+⏱️ KAPITEL / CHAPTERS:
+0:00 - Intro: "Skill Issue" oder Server-Paketverlust?
+0:48 - Getrennte Silos: Tote Grafana-Metriken vs. Toxische Reddit-Debatten
+1:09 - Vorstellung GameMesh AI: Das ereignisgesteuerte soziale Netzwerk
+1:35 - Autonome 1v3-Clutch-Erkennung & KI-Highlights
+2:10 - Sofortige Server-Lag-Warnungen: Keine toxic Schuldzuweisungen
+2:44 - Unter der Haube: Java 23, Spring Boot 3.4 & RabbitMQ Topics
+3:27 - Agenten-Architektur: Spring AI ChatClient Telemetrie-Kuration
+4:10 - Ausfallsicherheit: Dead-Letter Queues (DLQ) & Heuristik-Fallbacks
+4:45 - 1-Klick interaktive DOM MediaRecorder Demo-Engine
+5:21 - Die Zukunft demokratisierter Telemetrie & Fazit
+
+🛠️ TECH STACK:
+• Sprache: Java 23 (Virtual Threads & Structured Concurrency)
+• Framework: Spring Boot 3.4
+• Message Broker: RabbitMQ Topic Exchanges (Asynchrones Routing)
+• KI-Agent: Spring AI ChatClient mit strukturiertem Schema-Parsing
+• Resilienz: Exponentielles Backoff + Dead-Letter Queues (DLQ)
+• Frontend: Nativer DOM MediaRecorder Walkthrough
+
+🔗 GITHUB REPOSITORY:
+https://github.com/ngvspeaks/gamemesh-ai
+
+#DeutschLernen #GermanForTech #GameMeshAI #Java #SpringBoot #RabbitMQ #SpringAI #Esports #SystemDesign #SoftwareEngineering #Informatik<button class="copy-btn" onclick="copyText('yt-desc')">Kopieren</button></div>
+            </div>
+
+            <div style="margin-top: 18px;">
+                <b>Tags:</b>
+                <div class="copy-box" id="yt-tags">deutsch lernen mit tech, german for developers, tech talk deutsch, gamemesh ai, java 23 deutsch, spring boot 3.4, rabbitmq topic exchange, spring ai chatclient, dead letter queue resilienz, verteilte systeme, gaming telemetrie, esports highlight automation, software engineering podcast deutsch, b2 c1 deutsch hören<button class="copy-btn" onclick="copyText('yt-tags')">Kopieren</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(mode) {
+            const landscapeView = document.getElementById('landscape-view');
+            const verticalView = document.getElementById('vertical-view');
+            const btns = document.querySelectorAll('.tab-btn');
+            const v16 = document.getElementById('video-16x9');
+            const v9 = document.getElementById('video-9x16');
+
+            if (mode === 'landscape') {
+                landscapeView.style.display = 'flex';
+                verticalView.style.display = 'none';
+                btns[0].classList.add('active');
+                btns[1].classList.remove('active');
+                v9.pause();
+            } else {
+                landscapeView.style.display = 'none';
+                verticalView.style.display = 'flex';
+                btns[0].classList.remove('active');
+                btns[1].classList.add('active');
+                v16.pause();
+                v9.play();
+            }
+        }
+
+        function copyText(elemId) {
+            const text = document.getElementById(elemId).innerText.replace('Kopieren', '').replace('Copy', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector(`#${elemId} .copy-btn`);
+                const old = btn.innerText;
+                btn.innerText = 'Kopiert! ✓';
+                btn.style.background = '#10b981';
+                btn.style.color = '#fff';
+                setTimeout(() => {
+                    btn.innerText = old;
+                    btn.style.background = '#1e283d';
+                    btn.style.color = 'var(--accent)';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
+

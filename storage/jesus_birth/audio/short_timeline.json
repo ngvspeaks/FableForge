@@ -1,0 +1,566 @@
+{
+ "total_duration": 34.23,
+ "lines": [
+  {
+   "line": 1,
+   "image": "no_room",
+   "effect": "lanterns",
+   "file": "storage/jesus_birth/audio\\short_1.mp3",
+   "start_s": 0.15,
+   "end_s": 7.42,
+   "subs": [
+    {
+     "text": "Für ihn gab es nirgendwo Platz!",
+     "tokens": [
+      {
+       "t": "Für",
+       "start": 0.246,
+       "end": 0.478
+      },
+      {
+       "t": "ihn",
+       "start": 0.489,
+       "end": 0.628
+      },
+      {
+       "t": "gab",
+       "start": 0.64,
+       "end": 0.837
+      },
+      {
+       "t": "es",
+       "start": 0.848,
+       "end": 0.975
+      },
+      {
+       "t": "nirgendwo Platz!",
+       "start": 0.987,
+       "end": 1.948
+      }
+     ],
+     "start_s": 0.246,
+     "end_s": 2.743
+    },
+    {
+     "text": "Josef klopfte an jede Tür",
+     "tokens": [
+      {
+       "t": "Josef",
+       "start": 2.743,
+       "end": 3.206
+      },
+      {
+       "t": "klopfte",
+       "start": 3.217,
+       "end": 3.634
+      },
+      {
+       "t": "an",
+       "start": 3.645,
+       "end": 3.761
+      },
+      {
+       "t": "jede",
+       "start": 3.773,
+       "end": 4.004
+      },
+      {
+       "t": "Tür",
+       "start": 4.016,
+       "end": 4.259
+      }
+     ],
+     "start_s": 2.743,
+     "end_s": 4.27
+    },
+    {
+     "text": "in Bethlehem, doch alle Herbergen",
+     "tokens": [
+      {
+       "t": "in",
+       "start": 4.27,
+       "end": 4.375
+      },
+      {
+       "t": "Bethlehem,",
+       "start": 4.386,
+       "end": 4.93
+      },
+      {
+       "t": "doch",
+       "start": 5.081,
+       "end": 5.312
+      },
+      {
+       "t": "alle",
+       "start": 5.324,
+       "end": 5.509
+      },
+      {
+       "t": "Herbergen",
+       "start": 5.52,
+       "end": 5.995
+      }
+     ],
+     "start_s": 4.27,
+     "end_s": 6.006
+    },
+    {
+     "text": "waren voll.",
+     "tokens": [
+      {
+       "t": "waren",
+       "start": 6.006,
+       "end": 6.25
+      },
+      {
+       "t": "voll.",
+       "start": 6.261,
+       "end": 6.62
+      }
+     ],
+     "start_s": 6.006,
+     "end_s": 6.62
+    }
+   ],
+   "vis_start": 0.0,
+   "vis_end": 7.57
+  },
+  {
+   "line": 2,
+   "image": "manger",
+   "effect": "candle",
+   "file": "storage/jesus_birth/audio\\short_2.mp3",
+   "start_s": 7.67,
+   "end_s": 12.95,
+   "subs": [
+    {
+     "text": "In einem einfachen Stall,",
+     "tokens": [
+      {
+       "t": "In",
+       "start": 7.766,
+       "end": 7.94
+      },
+      {
+       "t": "einem",
+       "start": 7.952,
+       "end": 8.183
+      },
+      {
+       "t": "einfachen",
+       "start": 8.195,
+       "end": 8.623
+      },
+      {
+       "t": "Stall,",
+       "start": 8.634,
+       "end": 9.005
+      }
+     ],
+     "start_s": 7.766,
+     "end_s": 9.155
+    },
+    {
+     "text": "zwischen Ochs und Esel,",
+     "tokens": [
+      {
+       "t": "zwischen",
+       "start": 9.155,
+       "end": 9.502
+      },
+      {
+       "t": "Ochs",
+       "start": 9.514,
+       "end": 9.734
+      },
+      {
+       "t": "und",
+       "start": 9.745,
+       "end": 9.919
+      },
+      {
+       "t": "Esel,",
+       "start": 9.931,
+       "end": 10.301
+      }
+     ],
+     "start_s": 9.155,
+     "end_s": 10.417
+    },
+    {
+     "text": "brachte Maria ihr Kind zur Welt.",
+     "tokens": [
+      {
+       "t": "brachte",
+       "start": 10.417,
+       "end": 10.741
+      },
+      {
+       "t": "Maria",
+       "start": 10.752,
+       "end": 11.169
+      },
+      {
+       "t": "ihr",
+       "start": 11.181,
+       "end": 11.32
+      },
+      {
+       "t": "Kind",
+       "start": 11.331,
+       "end": 11.586
+      },
+      {
+       "t": "zur",
+       "start": 11.597,
+       "end": 11.759
+      },
+      {
+       "t": "Welt.",
+       "start": 11.771,
+       "end": 12.13
+      }
+     ],
+     "start_s": 10.417,
+     "end_s": 12.13
+    }
+   ],
+   "vis_start": 7.57,
+   "vis_end": 13.1
+  },
+  {
+   "line": 3,
+   "image": "shepherds_angel",
+   "effect": "heaven",
+   "file": "storage/jesus_birth/audio\\short_3.mp3",
+   "start_s": 13.2,
+   "end_s": 20.06,
+   "subs": [
+    {
+     "text": "Doch in dieser Nacht erstrahlte",
+     "tokens": [
+      {
+       "t": "Doch",
+       "start": 13.296,
+       "end": 13.493
+      },
+      {
+       "t": "in",
+       "start": 13.505,
+       "end": 13.586
+      },
+      {
+       "t": "dieser",
+       "start": 13.597,
+       "end": 13.863
+      },
+      {
+       "t": "Nacht",
+       "start": 13.875,
+       "end": 14.141
+      },
+      {
+       "t": "erstrahlte",
+       "start": 14.153,
+       "end": 14.708
+      }
+     ],
+     "start_s": 13.296,
+     "end_s": 14.72
+    },
+    {
+     "text": "der Himmel!",
+     "tokens": [
+      {
+       "t": "der",
+       "start": 14.72,
+       "end": 14.847
+      },
+      {
+       "t": "Himmel!",
+       "start": 14.859,
+       "end": 15.31
+      }
+     ],
+     "start_s": 14.72,
+     "end_s": 16.105
+    },
+    {
+     "text": "Engel riefen den Hirten zu:",
+     "tokens": [
+      {
+       "t": "Engel",
+       "start": 16.105,
+       "end": 16.371
+      },
+      {
+       "t": "riefen",
+       "start": 16.383,
+       "end": 16.661
+      },
+      {
+       "t": "den",
+       "start": 16.672,
+       "end": 16.823
+      },
+      {
+       "t": "Hirten",
+       "start": 16.834,
+       "end": 17.158
+      },
+      {
+       "t": "zu:",
+       "start": 17.17,
+       "end": 17.448
+      }
+     ],
+     "start_s": 16.105,
+     "end_s": 17.552
+    },
+    {
+     "text": "Euch ist heute der Retter geboren!",
+     "tokens": [
+      {
+       "t": "Euch",
+       "start": 17.552,
+       "end": 17.795
+      },
+      {
+       "t": "ist",
+       "start": 17.806,
+       "end": 18.003
+      },
+      {
+       "t": "heute",
+       "start": 18.015,
+       "end": 18.293
+      },
+      {
+       "t": "der",
+       "start": 18.304,
+       "end": 18.42
+      },
+      {
+       "t": "Retter",
+       "start": 18.431,
+       "end": 18.698
+      },
+      {
+       "t": "geboren!",
+       "start": 18.709,
+       "end": 19.242
+      }
+     ],
+     "start_s": 17.552,
+     "end_s": 19.242
+    }
+   ],
+   "vis_start": 13.1,
+   "vis_end": 20.209999999999997
+  },
+  {
+   "line": 4,
+   "image": "magi_star",
+   "effect": "stars",
+   "file": "storage/jesus_birth/audio\\short_4.mp3",
+   "start_s": 20.31,
+   "end_s": 24.34,
+   "subs": [
+    {
+     "text": "Und ein heller Stern führte",
+     "tokens": [
+      {
+       "t": "Und",
+       "start": 20.406,
+       "end": 20.58
+      },
+      {
+       "t": "ein",
+       "start": 20.591,
+       "end": 20.707
+      },
+      {
+       "t": "heller",
+       "start": 20.719,
+       "end": 20.985
+      },
+      {
+       "t": "Stern",
+       "start": 20.997,
+       "end": 21.321
+      },
+      {
+       "t": "führte",
+       "start": 21.332,
+       "end": 21.61
+      }
+     ],
+     "start_s": 20.406,
+     "end_s": 21.622
+    },
+    {
+     "text": "die Weisen aus dem Morgenland",
+     "tokens": [
+      {
+       "t": "die",
+       "start": 21.622,
+       "end": 21.726
+      },
+      {
+       "t": "Weisen",
+       "start": 21.737,
+       "end": 22.061
+      },
+      {
+       "t": "aus",
+       "start": 22.073,
+       "end": 22.212
+      },
+      {
+       "t": "dem",
+       "start": 22.223,
+       "end": 22.339
+      },
+      {
+       "t": "Morgenland",
+       "start": 22.351,
+       "end": 22.883
+      }
+     ],
+     "start_s": 21.622,
+     "end_s": 22.895
+    },
+    {
+     "text": "zur Krippe.",
+     "tokens": [
+      {
+       "t": "zur",
+       "start": 22.895,
+       "end": 23.057
+      },
+      {
+       "t": "Krippe.",
+       "start": 23.068,
+       "end": 23.543
+      }
+     ],
+     "start_s": 22.895,
+     "end_s": 23.543
+    }
+   ],
+   "vis_start": 20.209999999999997,
+   "vis_end": 24.49
+  },
+  {
+   "line": 5,
+   "image": "bethlehem_night",
+   "effect": "sparkle",
+   "file": "storage/jesus_birth/audio\\short_5.mp3",
+   "start_s": 24.59,
+   "end_s": 32.63,
+   "subs": [
+    {
+     "text": "Das größte Geschenk kam als",
+     "tokens": [
+      {
+       "t": "Das",
+       "start": 24.686,
+       "end": 24.871
+      },
+      {
+       "t": "größte",
+       "start": 24.883,
+       "end": 25.242
+      },
+      {
+       "t": "Geschenk",
+       "start": 25.253,
+       "end": 25.67
+      },
+      {
+       "t": "kam",
+       "start": 25.682,
+       "end": 25.878
+      },
+      {
+       "t": "als",
+       "start": 25.89,
+       "end": 26.087
+      }
+     ],
+     "start_s": 24.686,
+     "end_s": 26.098
+    },
+    {
+     "text": "kleines Kind.",
+     "tokens": [
+      {
+       "t": "kleines",
+       "start": 26.098,
+       "end": 26.48
+      },
+      {
+       "t": "Kind.",
+       "start": 26.492,
+       "end": 26.851
+      }
+     ],
+     "start_s": 26.098,
+     "end_s": 27.646
+    },
+    {
+     "text": "Frohe Weihnachten!",
+     "tokens": [
+      {
+       "t": "Frohe",
+       "start": 27.646,
+       "end": 28.016
+      },
+      {
+       "t": "Weihnachten!",
+       "start": 28.027,
+       "end": 28.676
+      }
+     ],
+     "start_s": 27.646,
+     "end_s": 29.474
+    },
+    {
+     "text": "Abonniere für mehr Bibelwunder in 3D!",
+     "tokens": [
+      {
+       "t": "Abonniere",
+       "start": 29.474,
+       "end": 29.995
+      },
+      {
+       "t": "für",
+       "start": 30.007,
+       "end": 30.157
+      },
+      {
+       "t": "mehr",
+       "start": 30.169,
+       "end": 30.365
+      },
+      {
+       "t": "Bibelwunder",
+       "start": 30.377,
+       "end": 30.944
+      },
+      {
+       "t": "in 3D!",
+       "start": 30.956,
+       "end": 31.812
+      }
+     ],
+     "start_s": 29.474,
+     "end_s": 31.812
+    }
+   ],
+   "vis_start": 24.49,
+   "vis_end": 34.23
+  }
+ ]
+}

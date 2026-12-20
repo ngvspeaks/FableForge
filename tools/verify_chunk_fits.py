@@ -91,3 +91,4 @@ for c in full_chunks:
         assert w <= max_w_169, f"Line too long! {w}px: {l}"
 
 print("All 16:9 Full HD chunks fit strictly within max width!")
+

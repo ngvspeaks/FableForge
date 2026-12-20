@@ -5,8 +5,8 @@ Features:
 - Dynamic 3-Column Studio: Alex (Left), Slide Cards (Center), Elena (Right).
 - Speaker Glow: Active speaker card glows ON AIR, inactive shows LISTENING.
 - Center Stage: Updates slides synchronously with topic transitions.
-- Real-time Audio Visualizer: 48 reactive equalizer bars modulated by RMS voice energy.
-- Real-time Subtitles: 2-line wrapped text with gold/white typography.
+- Real-time Audio Visualizer: 44 reactive equalizer bars modulated by RMS voice energy.
+- Real-time Subtitles: Bite-sized natural chunks, 100% strictly bounded inside the card, vector badge with NO tofu boxes.
 - Zero-lag FFmpeg rawvideo pipe encoding.
 """
 
@@ -81,8 +81,7 @@ base_bg[:, :, 2] = np.clip(base_bg[:, :, 2] + glow2 * 30, 0, 255) # R
 # Top Studio Header Bar
 font_header = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 26)
 font_htitle = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 24)
-font_sub_main = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 36)
-font_sub_sec = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 28)
+font_sub = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 34)
 font_badge = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 20)
 
 pil_base = Image.fromarray(cv2.cvtColor(base_bg, cv2.COLOR_BGR2RGB))
@@ -108,48 +107,103 @@ draw_base.text((out_w - 440, 30), "⚡ JAVA 23 • RABBITMQ • SPRING AI", font
 
 base_bgr = cv2.cvtColor(np.array(pil_base), cv2.COLOR_RGB2BGR)
 
-# Pre-render subtitle overlays for each turn
-cached_subs = []
+# Subtitle Chunker & Formatter: 100% strictly bounded, no overflow, no tofu emojis
 sub_box_x1, sub_box_y1 = 180, 830
 sub_box_x2, sub_box_y2 = 1740, 990
+max_text_w = 1420
 
-for item in turns:
+def build_full_chunks(turns_list, max_words=11):
+    chunks = []
+    for turn in turns_list:
+        words = turn["text"].split()
+        tot_w = len(words)
+        turn_start = turn["start_s"]
+        turn_end = turn["end_s"]
+        dur = turn_end - turn_start
+        
+        c_list = []
+        curr = []
+        for w in words:
+            curr.append(w)
+            has_punct = w.endswith(('.', '!', '?', ';', ':'))
+            has_comma = w.endswith(',') and len(curr) >= 5
+            is_long = len(curr) >= max_words
+            if has_punct or has_comma or is_long:
+                c_list.append(" ".join(curr))
+                curr = []
+        if curr:
+            c_list.append(" ".join(curr))
+            
+        t_ptr = turn_start
+        for c_text in c_list:
+            c_len = len(c_text.split())
+            c_dur = dur * (c_len / tot_w)
+            chunks.append({
+                "turn": turn["turn"],
+                "speaker": turn["speaker"],
+                "slide": turn["slide"],
+                "start_s": t_ptr,
+                "end_s": t_ptr + c_dur,
+                "text": c_text
+            })
+            t_ptr += c_dur
+    return chunks
+
+all_chunks = build_full_chunks(turns, max_words=11)
+cached_subs = []
+
+for item in all_chunks:
     speaker = item["speaker"]
     raw_text = item["text"]
     
-    # Word wrap text into 2 lines
+    # Auto-wrap words into lines strictly <= max_text_w
     words = raw_text.split()
-    line1_words = []
-    line2_words = []
-    
-    half = len(words) // 2
-    line1 = " ".join(words[:half])
-    line2 = " ".join(words[half:])
-    
-    spk_tag = "🎙️ ALEX [Product Strategist]" if speaker == "alex" else "🎧 ELENA [Systems Architect]"
+    lines = []
+    curr = []
+    for w in words:
+        cand = " ".join(curr + [w])
+        bw = font_sub.getbbox(cand)[2] - font_sub.getbbox(cand)[0]
+        if bw > max_text_w:
+            lines.append(" ".join(curr))
+            curr = [w]
+        else:
+            curr.append(w)
+    if curr:
+        lines.append(" ".join(curr))
+        
+    spk_label = "ALEX  [Product Strategist]" if speaker == "alex" else "ELENA  [Systems Architect]"
     spk_color = (16, 185, 129) if speaker == "alex" else (168, 85, 247)
     
     img = Image.new("RGBA", (out_w, out_h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     
     # Subtitle Box
-    draw.rounded_rectangle([sub_box_x1, sub_box_y1, sub_box_x2, sub_box_y2], radius=20, fill=(12, 17, 28, 225), outline=spk_color, width=2)
+    draw.rounded_rectangle([sub_box_x1, sub_box_y1, sub_box_x2, sub_box_y2], radius=20, fill=(12, 17, 28, 235), outline=spk_color, width=2)
     
-    # Speaker name pill
-    draw.rounded_rectangle([sub_box_x1 + 30, sub_box_y1 - 18, sub_box_x1 + 420, sub_box_y1 + 18], radius=8, fill=(20, 28, 44, 255), outline=spk_color, width=1)
-    draw.text((sub_box_x1 + 44, sub_box_y1 - 14), spk_tag, font=font_badge, fill=spk_color)
+    # Speaker name pill (with sharp vector dot, NO missing emoji tofu)
+    pill_w = font_badge.getbbox(spk_label)[2] - font_badge.getbbox(spk_label)[0] + 50
+    pill_x1 = sub_box_x1 + 30
+    pill_y1 = sub_box_y1 - 18
+    pill_x2 = pill_x1 + pill_w
+    pill_y2 = sub_box_y1 + 18
+    draw.rounded_rectangle([pill_x1, pill_y1, pill_x2, pill_y2], radius=10, fill=(20, 28, 44, 255), outline=spk_color, width=1)
+    draw.ellipse([pill_x1 + 14, pill_y1 + 12, pill_x1 + 24, pill_y1 + 22], fill=spk_color)
+    draw.text((pill_x1 + 32, pill_y1 + 6), spk_label, font=font_badge, fill=spk_color)
     
-    # Text lines
-    b1 = font_sub_main.getbbox(line1)
-    w1 = b1[2] - b1[0]
-    draw.text(((out_w - w1)//2 + 2, sub_box_y1 + 36), line1, font=font_sub_main, fill=(0, 0, 0, 220))
-    draw.text(((out_w - w1)//2, sub_box_y1 + 34), line1, font=font_sub_main, fill=(255, 235, 120, 255))
+    # Render Text lines vertically centered inside the box
+    line_h = 46
+    tot_h = len(lines) * line_h
+    start_y = sub_box_y1 + (sub_box_y2 - sub_box_y1 - tot_h) // 2 + 8
     
-    b2 = font_sub_sec.getbbox(line2)
-    w2 = b2[2] - b2[0]
-    draw.text(((out_w - w2)//2 + 2, sub_box_y1 + 88), line2, font=font_sub_sec, fill=(0, 0, 0, 200))
-    draw.text(((out_w - w2)//2, sub_box_y1 + 86), line2, font=font_sub_sec, fill=(230, 240, 255, 255))
-    
+    for idx, line in enumerate(lines):
+        b = font_sub.getbbox(line)
+        lw = b[2] - b[0]
+        lx = (out_w - lw) // 2
+        ly = start_y + idx * line_h
+        draw.text((lx + 2, ly + 2), line, font=font_sub, fill=(0, 0, 0, 220))
+        txt_col = (255, 238, 120) if idx == 0 else (235, 245, 255)
+        draw.text((lx, ly), line, font=font_sub, fill=txt_col)
+        
     rgba = np.array(img, dtype=np.uint8)
     cached_subs.append({
         "turn": item["turn"],
@@ -161,7 +215,7 @@ for item in turns:
         "alpha": rgba[:, :, 3].astype(np.float32) / 255.0
     })
 
-print(f"Pre-rendered {len(cached_subs)} subtitle overlays.")
+print(f"Pre-rendered {len(cached_subs)} perfectly-bounded subtitle overlays for 16:9 Episode.")
 
 # Stage coordinates
 alex_x, alex_y = 60, 130
@@ -278,4 +332,3 @@ proc.stdin.close()
 proc.wait()
 
 print(f"16:9 Podcast Video Complete: {out_video} ({os.path.getsize(out_video)/(1024*1024):.2f} MB)")
-

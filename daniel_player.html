@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel in der Löwengrube - Bibelgeschichten in 3D (Daniel 6)</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card: #151c2c;
+            --border: #232d42;
+            --accent: #f59e0b;
+            --accent-glow: rgba(245, 158, 11, 0.35);
+            --red: #ef4444;
+            --blue: #38bdf8;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+            max-width: 900px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(220, 38, 38, 0.4);
+            color: #f87171;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 10px #ef4444;
+        }
+        h1 {
+            color: #fff;
+            font-size: 32px;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+        h1 span {
+            color: var(--accent);
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #0b0f19;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .content-container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .player-wrapper {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        video {
+            width: 100%;
+            max-width: 1020px;
+            border-radius: 12px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        video.vertical {
+            max-width: 440px;
+            max-height: 780px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+        .card h2 {
+            color: var(--accent);
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .file-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a2235;
+            color: var(--text);
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #2d3b59;
+            transition: all 0.2s;
+        }
+        .file-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .copy-box {
+            position: relative;
+            background: #090d16;
+            border: 1px solid #1e283d;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1e283d;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover {
+            background: var(--accent);
+            color: #0b0f19;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">
+            <span class="dot"></span>
+            <span>BIBELWUNDER IN 3D • DANIEL 6</span>
+        </div>
+        <h1>Daniel in der <span>Löwengrube</span></h1>
+        <p class="subtitle">Das epische Wunder von Treue und göttlicher Bewahrung: Ein Mann allein unter hungrigen Bestien in der Finsternis — in fesselnder 3D-Pixar-Animationsoptik.</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('landscape')">📺 16:9 Vollbild (YouTube)</button>
+        <button class="tab-btn" onclick="switchTab('vertical')">📱 9:16 Viral Short (31s Ultra-Hook)</button>
+    </div>
+
+    <div class="content-container">
+        <!-- Landscape Player -->
+        <div id="landscape-view" class="player-wrapper">
+            <video controls autoplay loop id="video-16x9">
+                <source src="storage/daniel/output/daniel_16x9.mp4" type="video/mp4">
+                Dein Browser unterstützt dieses Video nicht.
+            </video>
+        </div>
+
+        <!-- Vertical Player -->
+        <div id="vertical-view" class="player-wrapper" style="display: none;">
+            <video controls loop class="vertical" id="video-9x16">
+                <source src="storage/daniel/output/daniel_short_9x16.mp4" type="video/mp4">
+                Dein Browser unterstützt dieses Video nicht.
+            </video>
+        </div>
+
+        <!-- File Links -->
+        <div class="card">
+            <h2>📁 Generierte Master-Dateien</h2>
+            <div class="file-links">
+                <a class="file-link" href="storage/daniel/output/daniel_16x9.mp4" target="_blank">🎬 16:9 Full HD Video (1080p)</a>
+                <a class="file-link" href="storage/daniel/output/daniel_short_9x16.mp4" target="_blank">📱 9:16 Viral Short (31.3s Ultra-Hook)</a>
+                <a class="file-link" href="storage/daniel/output/daniel_thumbnail.jpg" target="_blank">🖼️ 1080p High-CTR YouTube Thumbnail</a>
+                <a class="file-link" href="storage/daniel/audio/daniel_master_audio.mp3" target="_blank">🎵 16:9 Master Soundtrack (MP3)</a>
+                <a class="file-link" href="storage/daniel/audio/daniel_short_master.mp3" target="_blank">🎵 9:16 Short Soundtrack (MP3)</a>
+                <a class="file-link" href="storage/daniel/images/scene_daniel_lions.jpg" target="_blank">🎨 3D Szene 1: Die Löwengrube bei Nacht</a>
+                <a class="file-link" href="storage/daniel/images/scene_daniel_angel.jpg" target="_blank">🎨 3D Szene 2: Der strahlende Schutzengel</a>
+                <a class="file-link" href="storage/daniel/images/scene_daniel_dawn.jpg" target="_blank">🎨 3D Szene 3: Triumphal am Morgengrauen</a>
+            </div>
+        </div>
+
+        <!-- YouTube Copy & Paste Package -->
+        <div class="card">
+            <h2>🚀 YouTube Studio Copy & Paste Paket</h2>
+            <div>
+                <b>Titel (Exakt 95 Zeichen — Unter 100 Zeichen Limit):</b>
+                <div class="copy-box" id="yt-title">Daniel in der Löwengrube — Überlebt er die Bestien? | Bibelgeschichten für Kinder & Familie in 3D<button class="copy-btn" onclick="copyText('yt-title')">Kopieren</button></div>
+            </div>
+
+            <div style="margin-top: 18px;">
+                <b>Beschreibung (Inklusive Kapitel-Zeitstempel, Bibelverse & Call to Action):</b>
+                <div class="copy-box" id="yt-desc">Die dramatische und berührende Geschichte von Daniel in der Löwengrube (Daniel 6) als spannende 3D-Animationsgeschichte für Kinder, Familien und alle Gläubigen!
+
+Neidische Statthalter stellen Daniel eine bösartige Falle: Dreißig Tage lang darf niemand beten – außer zum König allein. Doch Daniel bleibt seinem Gott treu und öffnet wie gewohnt dreimal am Tag sein Fenster nach Jerusalem.
+
+Die Strafe ist unerbittlich: Er wird lebendig in eine finstere Grube voller hungriger Löwen geworfen! Doch mitten in der Finsternis geschieht das Unfassbare...
+
+Gott sendet seinen Engel, der den Bestien das Maul verschließt! Eine ewige Lektion über Mut, Treue und die Gewissheit: Wer auf Gott vertraut, ist niemals allein.
+
+⏱️ KAPITEL / CHAPTERS:
+0:00 - Die heimtückische Falle der Neider
+0:20 - Daniels unerschütterlicher Glaube am Fenster
+0:35 - Der schwere Sturz in die dunkle Löwengrube
+0:53 - Ein himmlischer Engel erstrahlt in der Nacht
+1:13 - Der bange Ruf des Königs im Morgengrauen
+1:32 - Triumph des Glaubens: Unverletzt!
+
+📖 BIBELSTELLE:
+Buch Daniel, Kapitel 6
+
+✨ Geeignet für:
+Kindergottesdienst, Religionsunterricht, Kinderkirche, Gutenachtgeschichten und die ganze Familie!
+
+❤️ Hat dich Daniels Mut inspiriert? Schenke uns ein Like, teile das Video und abonniere den Kanal für mehr lebendige Bibelgeschichten in 3D!
+
+#Bibelgeschichten #DanielInDerLöwengrube #Daniel6 #Bibelwunder #Kinderbibel #Bibel3D #Glaube #ChristlicheFilme #Kinderkirche #Mut #Vertrauen<button class="copy-btn" onclick="copyText('yt-desc')">Kopieren</button></div>
+            </div>
+
+            <div style="margin-top: 18px;">
+                <b>Tags:</b>
+                <div class="copy-box" id="yt-tags">daniel in der löwengrube, daniel in der löwengrube kinder, daniel 6, bibelgeschichten für kinder, kinderbibel deutsch, christliche animationsfilme, superbook deutsch, biblische geschichten, religionsunterricht grundschule, kinderkirche online, bibel thriller, wunder gottes<button class="copy-btn" onclick="copyText('yt-tags')">Kopieren</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(mode) {
+            const landscapeView = document.getElementById('landscape-view');
+            const verticalView = document.getElementById('vertical-view');
+            const btns = document.querySelectorAll('.tab-btn');
+            const v16 = document.getElementById('video-16x9');
+            const v9 = document.getElementById('video-9x16');
+
+            if (mode === 'landscape') {
+                landscapeView.style.display = 'flex';
+                verticalView.style.display = 'none';
+                btns[0].classList.add('active');
+                btns[1].classList.remove('active');
+                v9.pause();
+            } else {
+                landscapeView.style.display = 'none';
+                verticalView.style.display = 'flex';
+                btns[0].classList.remove('active');
+                btns[1].classList.add('active');
+                v16.pause();
+                v9.play();
+            }
+        }
+
+        function copyText(elemId) {
+            const text = document.getElementById(elemId).innerText.replace('Kopieren', '').trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector(`#${elemId} .copy-btn`);
+                const old = btn.innerText;
+                btn.innerText = 'Kopiert! ✓';
+                btn.style.background = '#10b981';
+                btn.style.color = '#fff';
+                setTimeout(() => {
+                    btn.innerText = old;
+                    btn.style.background = '#1e283d';
+                    btn.style.color = 'var(--accent)';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
